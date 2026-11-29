@@ -1,0 +1,363 @@
+{
+  "format": "moona-integrations-provenance/1",
+  "coreCommit": "134017f3d992d7e5bfb765f528067f13a698a913",
+  "generator": "scripts/sync-core.ts",
+  "compiler": "0.8.28+commit.7893614a",
+  "references": [
+    {
+      "source": "core:apps/indexer/test/integration/trade-fee.test.ts",
+      "sha256": "8840104415cb3ade224ec7f7ac689a08aacf53c8cd156e14ea0351622e66ac2b",
+      "why": "post-graduation Swap and TradeFeeCharged figures (fixtures/core-test-data.ts)"
+    },
+    {
+      "source": "core:apps/indexer/test/integration/guard-window.test.ts",
+      "sha256": "cc01d304dca22b8672b3e4e32bfd5f43d9790bf2852848b3c9309f99e3c61947",
+      "why": "guard burn figures from a fork trace (fixtures/core-test-data.ts)"
+    },
+    {
+      "source": "core:apps/indexer/test/integration/launch-fixture.ts",
+      "sha256": "4c782a19ec8cf383711d89a1317305391c4462604e83a7498ec14d7e137537eb",
+      "why": "launch identity used by the core harness (fixtures/core-test-data.ts)"
+    },
+    {
+      "source": "core:apps/indexer/src/settlement.test.ts",
+      "sha256": "e2996baf87572c99a48f75e7c76e96df0d5c17c87e07b833cf5af4843901d56e",
+      "why": "request scenario: principal 1,000 wei, deposit input 1,004 (fixtures/core-test-data.ts)"
+    },
+    {
+      "source": "core:apps/xchain/src/chain/codec.test.ts",
+      "sha256": "6c7e80268a44cdf9ba9d034888b1b71f7a4eff5b48d99d9ed8348ca15b64a1f7",
+      "why": "the golden commitment, message and authorisation vectors, restated in TypeScript (fixtures/core-test-data.ts)"
+    },
+    {
+      "source": "core:packages/contracts/test/unit/XchainCodecVector.t.sol",
+      "sha256": "b1185411d5ebcfb7ee5453d03bf07e978542975e01072a52e8ec1d42577625f7",
+      "why": "the Solidity side of the golden vectors, asserted against the contract library itself (fixtures/core-test-data.ts)"
+    },
+    {
+      "source": "core:apps/xchain/src/provider/ingress-plan.test.ts",
+      "sha256": "0d77a136bdbf9757f8784d11edba638e78f4d92a17ba96ebf50e86a825e119a3",
+      "why": "a canonical ipfs CIDv1 URI used by core tests (fixtures/core-test-data.ts)"
+    }
+  ],
+  "files": [
+    {
+      "path": "abis/events.json",
+      "kind": "events",
+      "sha256": "a09a721599a1a5f798a38716f770cab47990d6e3851e68b7345fe8ffb293ec4d",
+      "source": "abis/*.json"
+    },
+    {
+      "path": "abis/index.json",
+      "kind": "abi-index",
+      "sha256": "2a2e2dafa1d9ed2b732bc20231719835d55d3d41f0521ad4dcf58d1f0fd457ea",
+      "source": "core PUBLIC_CONTRACTS"
+    },
+    {
+      "path": "abis/MoonaBaseIngress.json",
+      "kind": "abi-json",
+      "sha256": "b99aa4a9873e8392ead5529f85666c6d072fd8af17e6adf627c46c92a6600c6f",
+      "source": "compiled src/xchain/MoonaBaseIngress.sol",
+      "sourceSha256": "b99aa4a9873e8392ead5529f85666c6d072fd8af17e6adf627c46c92a6600c6f"
+    },
+    {
+      "path": "abis/MoonaBaseIngress.ts",
+      "kind": "abi-ts",
+      "sha256": "76d65e8831c63adefc76d058f0f55904da5c022388a982c8cf9054aa17aeabf7",
+      "source": "abis/MoonaBaseIngress.json"
+    },
+    {
+      "path": "abis/MoonaCollector.json",
+      "kind": "abi-json",
+      "sha256": "3b5e9e04a313b218c25f1bd838bc59603bb8dc6a7cc9ec8bb4cfe90462474408",
+      "source": "compiled src/MoonaCollector.sol",
+      "sourceSha256": "3b5e9e04a313b218c25f1bd838bc59603bb8dc6a7cc9ec8bb4cfe90462474408"
+    },
+    {
+      "path": "abis/MoonaCollector.ts",
+      "kind": "abi-ts",
+      "sha256": "74103118bcb98ea5761ef345607be98abe5652e3f75556938dd63eb5393d8d89",
+      "source": "abis/MoonaCollector.json"
+    },
+    {
+      "path": "abis/MoonaCreatorVault.json",
+      "kind": "abi-json",
+      "sha256": "ba1cde689c42234b081bbcc0cf04391a5ab55381bd8b9cb39ff68fed47c765ff",
+      "source": "compiled src/MoonaCreatorVault.sol",
+      "sourceSha256": "ba1cde689c42234b081bbcc0cf04391a5ab55381bd8b9cb39ff68fed47c765ff"
+    },
+    {
+      "path": "abis/MoonaCreatorVault.ts",
+      "kind": "abi-ts",
+      "sha256": "35d27148fe5d460bd34769ca0a7af64b943348be44dfe76511067a7d6e53fbb6",
+      "source": "abis/MoonaCreatorVault.json"
+    },
+    {
+      "path": "abis/MoonaCurve.json",
+      "kind": "abi-json",
+      "sha256": "cfc2aee2e69d8ec3574de4975fac1e90b16e593c1ab97d609a438fe5bbcf58df",
+      "source": "compiled src/MoonaCurve.sol",
+      "sourceSha256": "cfc2aee2e69d8ec3574de4975fac1e90b16e593c1ab97d609a438fe5bbcf58df"
+    },
+    {
+      "path": "abis/MoonaCurve.ts",
+      "kind": "abi-ts",
+      "sha256": "f55c1ba5f5d151f6c446135e7fb25b6a0c2b38f9bb16b66b7d4435736ad181d0",
+      "source": "abis/MoonaCurve.json"
+    },
+    {
+      "path": "abis/MoonaFactory.json",
+      "kind": "abi-json",
+      "sha256": "857207dc8646d9e5e16bcdb11e0380a8c5abfc1d0130a89290bea35c42afe995",
+      "source": "compiled src/MoonaFactory.sol",
+      "sourceSha256": "857207dc8646d9e5e16bcdb11e0380a8c5abfc1d0130a89290bea35c42afe995"
+    },
+    {
+      "path": "abis/MoonaFactory.ts",
+      "kind": "abi-ts",
+      "sha256": "0eb97b26ba66ce30d7ec1db25b56ddaf6bbdfeec877e772dba46e17d74f85265",
+      "source": "abis/MoonaFactory.json"
+    },
+    {
+      "path": "abis/MoonaFeeEscrow.json",
+      "kind": "abi-json",
+      "sha256": "43c3603dae8b5d2f1649940c93e2d98d9c96cf2770cbbe5a977bdd408a4eeff3",
+      "source": "compiled src/MoonaFeeEscrow.sol",
+      "sourceSha256": "43c3603dae8b5d2f1649940c93e2d98d9c96cf2770cbbe5a977bdd408a4eeff3"
+    },
+    {
+      "path": "abis/MoonaFeeEscrow.ts",
+      "kind": "abi-ts",
+      "sha256": "c9ab231070dc200a41aa1c05827162499b945c4e21cfe2f2ae96d5671591ff81",
+      "source": "abis/MoonaFeeEscrow.json"
+    },
+    {
+      "path": "abis/MoonaGraduator.json",
+      "kind": "abi-json",
+      "sha256": "a33971839d11dac9dd7c562ff6cea90eda282b8765623c578a029ac1063486a0",
+      "source": "compiled src/MoonaGraduator.sol",
+      "sourceSha256": "a33971839d11dac9dd7c562ff6cea90eda282b8765623c578a029ac1063486a0"
+    },
+    {
+      "path": "abis/MoonaGraduator.ts",
+      "kind": "abi-ts",
+      "sha256": "d44419a28b071d0ff31ed32e74889b83c720c4086a4da813257ef1a0176a3db3",
+      "source": "abis/MoonaGraduator.json"
+    },
+    {
+      "path": "abis/MoonaHook.json",
+      "kind": "abi-json",
+      "sha256": "cabc2eff356b652b0108987be19290be9527f625e9b2c1e2445b8d697e22c982",
+      "source": "compiled src/MoonaHook.sol",
+      "sourceSha256": "cabc2eff356b652b0108987be19290be9527f625e9b2c1e2445b8d697e22c982"
+    },
+    {
+      "path": "abis/MoonaHook.ts",
+      "kind": "abi-ts",
+      "sha256": "65787940962763330f9d63e493ac1e277e07e31255990cde789e46ffe356ad0f",
+      "source": "abis/MoonaHook.json"
+    },
+    {
+      "path": "abis/MoonaIntentAnchor.json",
+      "kind": "abi-json",
+      "sha256": "bce76dc4d17deef04ea9b35adb5013b076c0e0a2e1387f372f1443432c183469",
+      "source": "compiled src/xchain/MoonaIntentAnchor.sol",
+      "sourceSha256": "bce76dc4d17deef04ea9b35adb5013b076c0e0a2e1387f372f1443432c183469"
+    },
+    {
+      "path": "abis/MoonaIntentAnchor.ts",
+      "kind": "abi-ts",
+      "sha256": "0b84645ab68e25f9386e2ee193df4d3383f9143a1cbce8f69e567d228667a46f",
+      "source": "abis/MoonaIntentAnchor.json"
+    },
+    {
+      "path": "abis/MoonaIntentRouter.json",
+      "kind": "abi-json",
+      "sha256": "3b00ff896ef4861a383888c08e2c2134707478237b9aad4fcdfa76f55f7ce322",
+      "source": "compiled src/xchain/MoonaIntentRouter.sol",
+      "sourceSha256": "3b00ff896ef4861a383888c08e2c2134707478237b9aad4fcdfa76f55f7ce322"
+    },
+    {
+      "path": "abis/MoonaIntentRouter.ts",
+      "kind": "abi-ts",
+      "sha256": "d68c1ce15a5a1c8d96ad06544cdd3c99ccbd9d69a95704df4c0ae3693dbe025e",
+      "source": "abis/MoonaIntentRouter.json"
+    },
+    {
+      "path": "abis/MoonaLocker.json",
+      "kind": "abi-json",
+      "sha256": "2c3cc885381541351a28723f1f51ed99a964c2160403ab91e8c57e2e0df52241",
+      "source": "compiled src/MoonaLocker.sol",
+      "sourceSha256": "2c3cc885381541351a28723f1f51ed99a964c2160403ab91e8c57e2e0df52241"
+    },
+    {
+      "path": "abis/MoonaLocker.ts",
+      "kind": "abi-ts",
+      "sha256": "cb9c31d598bac4cc763087463e1c41208b10128891e8b4f722dc26a6953a9dad",
+      "source": "abis/MoonaLocker.json"
+    },
+    {
+      "path": "abis/MoonaRefundEscrow.json",
+      "kind": "abi-json",
+      "sha256": "270f6e632ecd76840c8c8e05b05cd6f1e4b5e0c6b97fb8c2b75b968f608253e6",
+      "source": "compiled src/xchain/MoonaRefundEscrow.sol",
+      "sourceSha256": "270f6e632ecd76840c8c8e05b05cd6f1e4b5e0c6b97fb8c2b75b968f608253e6"
+    },
+    {
+      "path": "abis/MoonaRefundEscrow.ts",
+      "kind": "abi-ts",
+      "sha256": "9abd1f9d2ff796b30e77ef0cf126aa8586a7fc3072d87209b15e46d8751abe66",
+      "source": "abis/MoonaRefundEscrow.json"
+    },
+    {
+      "path": "abis/MoonaRHReceiver.json",
+      "kind": "abi-json",
+      "sha256": "4b11f598351a1319abe1f8549431469d0c35c451bdd10561678c3237771c964c",
+      "source": "compiled src/xchain/MoonaRHReceiver.sol",
+      "sourceSha256": "4b11f598351a1319abe1f8549431469d0c35c451bdd10561678c3237771c964c"
+    },
+    {
+      "path": "abis/MoonaRHReceiver.ts",
+      "kind": "abi-ts",
+      "sha256": "99c92ae9811a58cb3649da0a3c0496dd7ed1392255d5f06a3faacdb65e47fe0d",
+      "source": "abis/MoonaRHReceiver.json"
+    },
+    {
+      "path": "abis/MoonaToken.json",
+      "kind": "abi-json",
+      "sha256": "338fafc176121668e5a3d72bbb18c9cc6d047b534a5d12b33b403a89c71b5a88",
+      "source": "compiled src/MoonaToken.sol",
+      "sourceSha256": "338fafc176121668e5a3d72bbb18c9cc6d047b534a5d12b33b403a89c71b5a88"
+    },
+    {
+      "path": "abis/MoonaToken.ts",
+      "kind": "abi-ts",
+      "sha256": "67a87fd7571db0339ad95652547eb9286dae59ce4eee3519423dbd720703a5ec",
+      "source": "abis/MoonaToken.json"
+    },
+    {
+      "path": "abis/MoonaVersionConfig.json",
+      "kind": "abi-json",
+      "sha256": "62848e052a566f5cfa6cf69511aa042be5e112acf06055e8a655954fc62460e4",
+      "source": "compiled src/MoonaVersionConfig.sol",
+      "sourceSha256": "62848e052a566f5cfa6cf69511aa042be5e112acf06055e8a655954fc62460e4"
+    },
+    {
+      "path": "abis/MoonaVersionConfig.ts",
+      "kind": "abi-ts",
+      "sha256": "792a938d71449261d93fafae772c074de4f166af8016ba055bb0de3c504d31bc",
+      "source": "abis/MoonaVersionConfig.json"
+    },
+    {
+      "path": "registry/4663.json",
+      "kind": "registry",
+      "sha256": "13d55c85aa5ed1bbc097710fd5593a62c7696bf9ef5cc799b67c513f4eafe215",
+      "source": "core:packages/config/chains/4663.json",
+      "sourceSha256": "cceda3ae7c432fd31d693a173f303392723fbf7209bd18ececb66d4bda675159"
+    },
+    {
+      "path": "registry/8453.json",
+      "kind": "registry",
+      "sha256": "4877638817d59b39c0abbc8705c9a227ce1e44edf233c83be5819fdd696cffd0",
+      "source": "core:packages/config/chains/8453.json",
+      "sourceSha256": "54935c617415aa1c989c45d5692ed21deff17271d4fc2f3521cf52130de3fa13"
+    },
+    {
+      "path": "vendor/core/codec.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "aff8ad0a3627a0477d2fdfef7c3035fdf57e8107464629a5bc3426a061296bf7",
+      "source": "core:apps/xchain/src/chain/codec.ts",
+      "sourceSha256": "08a10e5adf926a142a2507bdfa08f91860e918b94ad7dc47402a95302fb29ec6",
+      "transform": "public-comments/1",
+      "codeSha256": "76e8f025865fc3687fc16dc5151f72bbb8da972666d8b6edc1215cdb519e03fb"
+    },
+    {
+      "path": "vendor/core/curve-math.json",
+      "kind": "vendor",
+      "sha256": "1b336b9a16f03a0d4356e37a739d76dba12472f3e3136710ea0f64434ba21e83",
+      "source": "core:packages/contracts/test/vectors/curve-math.json",
+      "sourceSha256": "1b336b9a16f03a0d4356e37a739d76dba12472f3e3136710ea0f64434ba21e83"
+    },
+    {
+      "path": "vendor/core/locked-liquidity.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "f1b72c115473d5c71b4eea40a169ef7bb0c89640e1dc0e3605c53b36f27114d1",
+      "source": "core:packages/chain/src/locked-liquidity.ts",
+      "sourceSha256": "c73b3e1897d635c2ac8e1c7b19622c7f2a29f790a1e38b7b9dde0977ed289796",
+      "transform": "public-comments/1",
+      "codeSha256": "7dabc3dee5c36b7ae5293b04bda95ebeddb94a3b2c0d5e570d83b0197584b232"
+    },
+    {
+      "path": "vendor/core/metadata.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "8e8e8adc9ddabd2c2220d623e21ece349ba74aaca1b575e9a9dae37264204dd8",
+      "source": "core:packages/chain/src/metadata.ts",
+      "sourceSha256": "36f0ffab788108ee805a07306ba078b7a6ccd9daa7734293358ad7882d6989c8",
+      "transform": "public-comments/1",
+      "codeSha256": "3f0d30ebad3f261854e87bfade41cb034cd10744702e82f85137c8f20dd911c4"
+    },
+    {
+      "path": "vendor/core/MoonaAcrossV3Adapter.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "8d6f6cd77a3c6ab2c86281d5065e0c951102a9cdbe201fb0ce0431080fc3055d",
+      "source": "core:packages/abis/src/MoonaAcrossV3Adapter.ts",
+      "sourceSha256": "b8107890250fb04cc4bb22c9f304405059e5f6f5275224935d0dc60d2495bf94",
+      "transform": "public-comments/1",
+      "codeSha256": "0ee71c8880f1dcf82d30278d5c53893321261c8841c5258dc9750c5b4579ce7a"
+    },
+    {
+      "path": "vendor/core/pool-price.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "091c4b14965f9a8d876c03211b40491ef77cc64d91f2f287eb615b581978d037",
+      "source": "core:packages/chain/src/pool-price.ts",
+      "sourceSha256": "51d30671ad44b12a913ca0e39a967c720bd6e761e25eb326e72cb52957087f0a",
+      "transform": "public-comments/1",
+      "codeSha256": "07c2af2a1746ef1b3f4662a93466cdbd233e0d27e4ccf9c0177e35a311fe67b1"
+    },
+    {
+      "path": "vendor/core/price.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "ae85c7510b940b5424a6ea71d5845380cec4de53713fd2872975700d137adcf9",
+      "source": "core:apps/indexer/src/price.ts",
+      "sourceSha256": "c35a3d84e4a8399547a6c239339442432329653ae2bc0233fe5f7ebdf0c647a6",
+      "transform": "public-comments/1",
+      "codeSha256": "b30dc0ee64de248b205b98c3f13ac77e1649ecd4e42d4dcbbf0b8793de311aaf"
+    },
+    {
+      "path": "vendor/core/real-graduation.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "2a205f99a294be0dba2ac9b8afd9b21938ff069d7907e90cd4905d0a138d60ab",
+      "source": "core:apps/indexer/test/real-graduation.ts",
+      "sourceSha256": "94d8b8f1fa1ee872cce37b9b7bf23398285346824f866c302c1a3387d3db9e60",
+      "transform": "public-comments/1",
+      "codeSha256": "c30f0b33009543721a29c7ef6e99abc1f8244cf2e3bdf7647a22888bfecd58cb"
+    },
+    {
+      "path": "vendor/core/settlement.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "ddfd28a384ff5c72b2559c5ba8ab0b45a5297b107586adbddfd34b145d637424",
+      "source": "core:apps/indexer/src/settlement.ts",
+      "sourceSha256": "b7de5dfdf413cb4c35ebc3ca48e258e399df1e2c7a3e4898fc385a22e3d924ea",
+      "transform": "public-comments/1",
+      "codeSha256": "9aa3918951977bd7da56fe82d6e4adfde7266c8bd61054a2134ec3e035292451"
+    },
+    {
+      "path": "vendor/core/v4-pool.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "6992ee9ca14b628095aa989f29029500bb9c029e62003a1ade844cdbb1f287ec",
+      "source": "core:packages/chain/src/v4-pool.ts",
+      "sourceSha256": "d867210f0e84dfa0e6ddc87cf404f7c1f73f02f05e7853a423239e1a1192275e",
+      "transform": "public-comments/1",
+      "codeSha256": "3c4e30e9bda6c40352763bf8d7c6f3715b82d9ae57149805effca0c0eb18244c"
+    },
+    {
+      "path": "vendor/core/v4-swap.ts",
+      "kind": "vendor-public-comments",
+      "sha256": "25e95856c3d0c19d2cd8865f09e8375a5d9d8313b84bc9a2dde75a5fa01170ec",
+      "source": "core:packages/chain/src/v4-swap.ts",
+      "sourceSha256": "d589d947070e7e55efc3fc069217c2864888ca19ea9ce18b8a9513b6d75745ce",
+      "transform": "public-comments/1",
+      "codeSha256": "f66fb70040f8ca488e7cb589251b0a1e627f4e0695451cc2869e8d2556307778"
+    }
+  ]
+}

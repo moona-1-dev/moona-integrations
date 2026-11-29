@@ -1,0 +1,142 @@
+{
+  "format": "moona-abi-index/1",
+  "compiler": "0.8.28+commit.7893614a",
+  "note": "ABIs are copies of the core compiler output. They carry no addresses: see address for where each comes from.",
+  "contracts": [
+    {
+      "name": "MoonaFactory",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/MoonaFactory.sol",
+      "abi": "MoonaFactory.json",
+      "sha256": "857207dc8646d9e5e16bcdb11e0380a8c5abfc1d0130a89290bea35c42afe995",
+      "address": "registry: versions[].factory"
+    },
+    {
+      "name": "MoonaCurve",
+      "chainId": 4663,
+      "scope": "launch",
+      "source": "src/MoonaCurve.sol",
+      "abi": "MoonaCurve.json",
+      "sha256": "cfc2aee2e69d8ec3574de4975fac1e90b16e593c1ab97d609a438fe5bbcf58df",
+      "address": "event: MoonaFactory.Launched.curve"
+    },
+    {
+      "name": "MoonaToken",
+      "chainId": 4663,
+      "scope": "launch",
+      "source": "src/MoonaToken.sol",
+      "abi": "MoonaToken.json",
+      "sha256": "338fafc176121668e5a3d72bbb18c9cc6d047b534a5d12b33b403a89c71b5a88",
+      "address": "event: MoonaFactory.Launched.token"
+    },
+    {
+      "name": "MoonaCreatorVault",
+      "chainId": 4663,
+      "scope": "launch",
+      "source": "src/MoonaCreatorVault.sol",
+      "abi": "MoonaCreatorVault.json",
+      "sha256": "ba1cde689c42234b081bbcc0cf04391a5ab55381bd8b9cb39ff68fed47c765ff",
+      "address": "event: MoonaFactory.Launched.creatorVault"
+    },
+    {
+      "name": "MoonaGraduator",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/MoonaGraduator.sol",
+      "abi": "MoonaGraduator.json",
+      "sha256": "a33971839d11dac9dd7c562ff6cea90eda282b8765623c578a029ac1063486a0",
+      "address": "registry: versions[].graduator"
+    },
+    {
+      "name": "MoonaHook",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/MoonaHook.sol",
+      "abi": "MoonaHook.json",
+      "sha256": "cabc2eff356b652b0108987be19290be9527f625e9b2c1e2445b8d697e22c982",
+      "address": "registry: versions[].hook"
+    },
+    {
+      "name": "MoonaLocker",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/MoonaLocker.sol",
+      "abi": "MoonaLocker.json",
+      "sha256": "2c3cc885381541351a28723f1f51ed99a964c2160403ab91e8c57e2e0df52241",
+      "address": "registry: versions[].locker"
+    },
+    {
+      "name": "MoonaCollector",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/MoonaCollector.sol",
+      "abi": "MoonaCollector.json",
+      "sha256": "3b5e9e04a313b218c25f1bd838bc59603bb8dc6a7cc9ec8bb4cfe90462474408",
+      "address": "registry: versions[].collector"
+    },
+    {
+      "name": "MoonaFeeEscrow",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/MoonaFeeEscrow.sol",
+      "abi": "MoonaFeeEscrow.json",
+      "sha256": "43c3603dae8b5d2f1649940c93e2d98d9c96cf2770cbbe5a977bdd408a4eeff3",
+      "address": "registry: versions[].feeEscrow"
+    },
+    {
+      "name": "MoonaVersionConfig",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/MoonaVersionConfig.sol",
+      "abi": "MoonaVersionConfig.json",
+      "sha256": "62848e052a566f5cfa6cf69511aa042be5e112acf06055e8a655954fc62460e4",
+      "address": "registry: versions[].versionConfig"
+    },
+    {
+      "name": "MoonaIntentRouter",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/xchain/MoonaIntentRouter.sol",
+      "abi": "MoonaIntentRouter.json",
+      "sha256": "3b00ff896ef4861a383888c08e2c2134707478237b9aad4fcdfa76f55f7ce322",
+      "address": "registry: versions[].intentRouter"
+    },
+    {
+      "name": "MoonaRHReceiver",
+      "chainId": 4663,
+      "scope": "version",
+      "source": "src/xchain/MoonaRHReceiver.sol",
+      "abi": "MoonaRHReceiver.json",
+      "sha256": "4b11f598351a1319abe1f8549431469d0c35c451bdd10561678c3237771c964c",
+      "address": "registry: versions[].rhReceiver"
+    },
+    {
+      "name": "MoonaBaseIngress",
+      "chainId": 8453,
+      "scope": "ingress",
+      "source": "src/xchain/MoonaBaseIngress.sol",
+      "abi": "MoonaBaseIngress.json",
+      "sha256": "b99aa4a9873e8392ead5529f85666c6d072fd8af17e6adf627c46c92a6600c6f",
+      "address": "registry: ingressDeployments[].ingress"
+    },
+    {
+      "name": "MoonaIntentAnchor",
+      "chainId": 8453,
+      "scope": "ingress",
+      "source": "src/xchain/MoonaIntentAnchor.sol",
+      "abi": "MoonaIntentAnchor.json",
+      "sha256": "bce76dc4d17deef04ea9b35adb5013b076c0e0a2e1387f372f1443432c183469",
+      "address": "registry: ingressDeployments[].intentAnchor"
+    },
+    {
+      "name": "MoonaRefundEscrow",
+      "chainId": 8453,
+      "scope": "request",
+      "source": "src/xchain/MoonaRefundEscrow.sol",
+      "abi": "MoonaRefundEscrow.json",
+      "sha256": "270f6e632ecd76840c8c8e05b05cd6f1e4b5e0c6b97fb8c2b75b968f608253e6",
+      "address": "event: MoonaBaseIngress.Requested.refundEscrow"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@moona/abis/MoonaBaseIngress": ["./abis/MoonaBaseIngress.ts"],
+      "@moona/abis/MoonaAcrossV3Adapter": ["./vendor/core/MoonaAcrossV3Adapter.ts"],
+      "@moona/chain/pool-price": ["./vendor/core/pool-price.ts"],
+      "@moona/chain/v4-pool": ["./vendor/core/v4-pool.ts"]
+    }
+  },
+  "include": ["abis", "examples", "scripts", "test", "vendor", "fixtures"]
+}

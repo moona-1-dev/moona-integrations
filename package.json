@@ -1,0 +1,42 @@
+{
+  "name": "moona-integrations",
+  "version": "0.2.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Integration repository for the MOONA token launchpad: ABIs, deployment registry, event specifications, documentation and runnable examples. No SDK, no API: integrators read the chain.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "registry:validate": "tsx scripts/validate-registry.ts",
+    "provenance:verify": "tsx scripts/verify-provenance.ts",
+    "links:check": "tsx scripts/check-links.ts",
+    "check": "npm run typecheck && npm run test && npm run registry:validate && npm run provenance:verify && npm run links:check",
+    "sync:core": "tsx scripts/sync-core.ts",
+    "example:discover": "tsx examples/01-discover-launches.ts",
+    "example:token": "tsx examples/02-token-info.ts",
+    "example:build": "tsx examples/03-quote-and-build.ts",
+    "example:trades": "tsx examples/04-index-trades.ts",
+    "example:metrics": "tsx examples/05-market-metrics.ts",
+    "example:xchain": "tsx examples/06-track-cross-chain.ts",
+    "example:base-create": "tsx examples/07-base-create.ts",
+    "example:base-buy": "tsx examples/08-base-buy.ts",
+    "example:base-sell": "tsx examples/09-base-sell-sign.ts",
+    "example:settle": "tsx examples/10-settle-request.ts",
+    "example:execute-sell": "tsx examples/11-execute-sell.ts",
+    "example:recover-origin": "tsx examples/12-recover-origin-leg.ts",
+    "example:redeliver": "tsx examples/13-redeliver-authorization.ts"
+  },
+  "dependencies": {
+    "viem": "2.56.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "ajv": "8.17.1",
+    "tsx": "4.19.2",
+    "typescript": "5.7.2"
+  }
+}

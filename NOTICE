@@ -1,0 +1,24 @@
+MOONA integrations
+Copyright (c) 2026 MOONA. Licensed under the MIT License (see LICENSE).
+
+This repository contains the following third-party derivations and records.
+
+1. Uniswap v4-core (MIT)
+
+   vendor/core/locked-liquidity.ts ports the arithmetic of TickMath.getSqrtPriceAtTick, including its per-bit constants, and of
+   SqrtPriceMath.getAmount0Delta / getAmount1Delta from Uniswap v4-core. Those source files carry the SPDX identifier MIT. The
+   TypeScript is structured differently from the Solidity. See https://github.com/Uniswap/v4-core for the upstream license text
+   and copyright notice.
+
+2. OpenZeppelin Contracts (MIT)
+
+   The ABIs in abis/ are compiled from MOONA's contracts, which inherit from OpenZeppelin Contracts. They therefore list some
+   members and custom errors of OpenZeppelin's ERC-20, ERC-20 Burnable and EIP-712 implementations. Only these interface
+   descriptions are included, not OpenZeppelin source.
+
+3. Other projects' contracts
+
+   registry/ records the addresses of contracts that other projects deployed (Uniswap v4, Permit2, Multicall3, Across) as
+   facts; it is neither an endorsement nor an attestation. No source code or ABI file of those projects is copied here:
+   examples/_shared/v4-external.ts writes by hand the minimal function signatures and calldata layout needed to call them. Those
+   projects' own licenses govern their code.

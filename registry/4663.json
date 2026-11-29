@@ -1,0 +1,86 @@
+{
+  "$schema": "./registry.schema.json",
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "role": "market",
+  "name": "Robinhood Chain",
+  "nativeSymbol": "ETH",
+  "blockTimeMs": 100,
+  "finality": {
+    "reorgDepthBlocks": 200,
+    "hasSafeFinalizedTags": true
+  },
+  "getLogsMaxRange": 10000,
+  "rpcPublicHttp": [
+    "https://rpc.mainnet.chain.robinhood.com"
+  ],
+  "explorer": "https://robinhoodchain.blockscout.com",
+  "external": {
+    "poolManager": {
+      "address": "0x8366a39cc670b4001a1121b8f6a443a643e40951",
+      "source": "core:packages/config/chains/4663.json#contracts.poolManager"
+    },
+    "universalRouter": {
+      "address": "0x8876789976decbfcbbbe364623c63652db8c0904",
+      "source": "core:packages/config/chains/4663.json#contracts.universalRouter"
+    },
+    "v4Quoter": {
+      "address": "0x8dc178efb8111bb0973dd9d722ebeff267c98f94",
+      "source": "core:packages/config/chains/4663.json#contracts.v4Quoter"
+    },
+    "stateView": {
+      "address": "0xf3334192d15450cdd385c8b70e03f9a6bd9e673b",
+      "source": "core:packages/config/chains/4663.json#contracts.stateView"
+    },
+    "permit2": {
+      "address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "source": "core:packages/config/chains/4663.json#contracts.permit2"
+    },
+    "multicall3": {
+      "address": "0xcA11bde05977b3631167028862bE2a173976CA11",
+      "source": "core:packages/config/chains/4663.json#contracts.multicall3"
+    },
+    "acrossSpokePool": {
+      "address": "0xD29C85F15DF544bA632C9E25829fd29d767d7978",
+      "source": "core:packages/config/chains/4663.json#contracts.acrossSpokePool"
+    }
+  },
+  "deployment": {
+    "status": "deployed",
+    "versions": [
+      {
+        "id": "v1",
+        "status": "active",
+        "deploymentBlock": 125828167,
+        "factory": "0x16d42eCaaA8E9eB675c3055DA932BDFE7e4a46A0",
+        "versionConfig": "0x937C69b9Fec453E787164Cf8Ecced0A2bBaa51ed",
+        "graduator": "0x82966E4a380c6F15564040D982acf9331a427C1e",
+        "hook": "0x1acaD4762DC86af4dCB7c02673BA61AB4e7a78CC",
+        "locker": "0xb29807B948E3e5C0A8e3DEa8a4569ef2FB378690",
+        "feeEscrow": "0xBdB573dB6B8Ae31d7dA34DEb155732cf81EEA0f0",
+        "collector": "0xfeF6Cb6BA4F41dD9C6972B78679392ab3aeF02A4",
+        "creatorVaultImpl": "0xD0860FedE433004274a3F238c97A87c225D60F48",
+        "intentRouter": "0x3DCb24fc40D6D7108f6e6088E0C8b7D8122C381F",
+        "rhReceiver": "0xC5B50ADd0e5aEdD43e3b6e3a6674dA7ebE1e73E4",
+        "rhAuth": "0xFeE9Fd64CBDB8F6f9077d2c9D02d2985e8E5Da9E",
+        "intentAnchor": "0x30fde5091Dba84281772b62164EBEA23d595cA4B",
+        "metadataURI": true,
+        "creationFee": true,
+        "creationFeeWei": "3000000000000000",
+        "runtimeCodeHashes": {
+          "factory": "0xae2b2a65c217d6ca85de23922fa743d55035d789084694a3668e992325f2e6f8",
+          "versionConfig": "0x184200d60918e6a22e71ecb595b901d1799269ab2972157f54d145bf799229e6",
+          "graduator": "0x71a3a7d922ecd0ae212bc990c3631ffedf2339f9077011c0fe4cbb1d42bb8b27",
+          "hook": "0x2e19f45a22da110969e32c4aa1e8cd2d7cd89d59d31effec6f841d5cf5f3c0b8",
+          "locker": "0xe13a8511efcdb39e2e80145afe7ed25b22c84e9956e8a3837b9d413c6e3e8be4",
+          "feeEscrow": "0xeec227792d47882ed80f2743ef671246bde4cbd563e60511751afc3b9149a429",
+          "collector": "0xfa6bec6af598a2eafada614d6bfd582961c6f0d54f7f30b47c9e2ba5970775a6",
+          "creatorVaultImpl": "0x477df5c5a4050b77ae6dca230f5b7e665a4ca45b7be7ad1f3881897aff096de2",
+          "intentRouter": "0x97e54b9dd94901fbabb10f505941dea05ba04c9084c8e33ab755228de70e48f9",
+          "rhReceiver": "0xf557abb1eb0062fa363fe81eedca0726bd052b26075404689119472a59d35476",
+          "rhAuth": "0xa4be3842688d8204dc854a6294043a21bda0a6d909c73518650f4fe914851ead"
+        }
+      }
+    ]
+  }
+}
