@@ -25,6 +25,8 @@ Format: one entry per release, naming the protocol commit it was synced from and
 - README "Mainnet integration evidence": explorer links to the live CREATE, BUY and SELL on Robinhood Chain and from Base, the
   delivery legs, and what stays fork-only; `docs/10` links every hash and lists the LayerZero and Across fees each request paid.
   The README states that Robinhood Chain and Base are V1's initial networks.
+- README header: the MOONA banner (`assets/moona-banner.png`, linking to moona.lol), the tagline and the official channels
+  (website, X, Telegram, community).
 - Documentation reviewed for an external integrator: duplicated and outdated statements removed, gas figures measured on
   mainnet, the Across API's status, the Base reorg depth, and no reference to files outside this repository.
 - MOONA's executor address is not published (it is not in the registry): the earlier "published at deployment, pending" wording
