@@ -2,12 +2,12 @@
 
 MOONA is a token launchpad on Robinhood Chain (chain id 4663), with a Base (8453) entry point. Each launch is an ERC-20 with
 a bonding curve on Robinhood Chain; when the curve fills it graduates into a Uniswap v4 pool whose liquidity is permanently
-locked. Base users can create and trade through an entry contract that bridges the action to Robinhood Chain.
+locked. **Every token has one market, on Robinhood Chain:** Base has no MOONA token, pool or price. A Base user's create, buy or
+sell is bridged to Robinhood Chain and executes against that same market.
 
-This repository is what a terminal, indexer, bot or aggregator needs to read and trade MOONA **from the chain alone**. The
-exception is settling a Base buy or sell: initiating a Base action is permissionless at the contract level and this repository
-builds it (it never sends anything), but a Base buy or sell is completed on Robinhood Chain by an executor (see the status table,
-[docs/07-cross-chain.md](docs/07-cross-chain.md) and [docs/11-independent-execution.md](docs/11-independent-execution.md)):
+This repository is what a terminal, indexer, bot or aggregator needs to read and trade MOONA **from the chain alone**, with no
+MOONA server. A Base buy or sell is the one flow that needs a second step: it is completed on Robinhood Chain by an executor,
+which you can run yourself ([docs/07](docs/07-cross-chain.md), [docs/11](docs/11-independent-execution.md)).
 
 - `abis/`: the ABIs of the contracts an integrator calls, reads or indexes, copied from the protocol's compiler output,
   plus `abis/events.json` (every event with signature and topic0) and `abis/index.json` (where each contract's address comes from).
@@ -31,7 +31,9 @@ ABIs and registry here. See [docs/09-no-public-api.md](docs/09-no-public-api.md)
 **Deployed on 2026-11-29:** MOONA V1 on Robinhood Chain (chain 4663, version `v1`, from block 125828167) and its Base entry
 point (chain 8453, `v1-base-ingress`, from block 63870090). Every address and runtime code hash is in `registry/`. How far each
 part has been exercised is in [docs/10-limitations-and-open-items.md](docs/10-limitations-and-open-items.md#deployment-and-what-has-been-exercised):
-the full lifecycle on local forks of both chains at the deployed contracts, and read-only checks on mainnet.
+real mainnet transactions built by the examples (a launch, a curve buy and sell on Robinhood Chain; a CREATE, a BUY and a SELL from
+Base, each settled by the requesting account itself), and the full lifecycle, graduation and Uniswap v4 trading included, on local
+forks of both chains at the deployed contracts.
 
 | Capability | Status |
 | --- | --- |
@@ -51,11 +53,12 @@ Requires Node.js 22 or later.
 ```sh
 npm install
 npm run check                      # typecheck, offline tests, registry validation, provenance, links
-npm run example:discover           # needs a populated registry/4663.json
+export MOONA_RPC_4663=<your Robinhood Chain RPC URL>
+npm run example:discover           # every MOONA launch so far
 ```
 
-Examples read an RPC URL from `MOONA_RPC_4663` / `MOONA_RPC_8453` (bring your own; see
-[docs/01-getting-started.md](docs/01-getting-started.md#prerequisites)).
+Examples read an RPC URL from `MOONA_RPC_4663` / `MOONA_RPC_8453` (bring your own; without it they use the chain's public
+endpoint from the registry, which is rate limited). Prerequisites: [docs/01](docs/01-getting-started.md#prerequisites).
 
 ## Documentation
 
@@ -68,15 +71,16 @@ Examples read an RPC URL from `MOONA_RPC_4663` / `MOONA_RPC_8453` (bring your ow
 | [05 Market metrics](docs/05-market-metrics.md) | How are price, market cap, liquidity, volume and candles defined? |
 | [06 Building transactions](docs/06-building-transactions.md) | How do I quote and build CREATE, BUY and SELL? |
 | [07 Cross-chain](docs/07-cross-chain.md) | What can an integrator initiate from Base, who settles it, and how is a request tracked? |
-| [11 Independent execution](docs/11-independent-execution.md) | How do I bind my own executor, settle and recover every failure point, what does it cost, and what keeps working if MOONA is offline? |
 | [08 Events](docs/08-events.md) | What does each event mean, and how is it keyed? |
 | [09 No public API](docs/09-no-public-api.md) | What is, and is not, offered in V1 |
-| [10 Limitations and open items](docs/10-limitations-and-open-items.md) | Public RPC prerequisites; what is undecided, undeployed or unverified |
+| [10 Limitations and open items](docs/10-limitations-and-open-items.md) | What has been exercised where; RPC prerequisites; what is undecided or unverified |
+| [11 Independent execution](docs/11-independent-execution.md) | How do I bind my own executor, settle and recover every failure point, what does it cost, and what keeps working if MOONA is offline? |
 
 ## Provenance and versioning
 
-Copied files come from one commit of the MOONA protocol repository, recorded in `provenance/manifest.json`. See
-[VERSIONING.md](VERSIONING.md) for how releases map to protocol versions and how to re-sync.
+Copied files come from one commit of the MOONA protocol repository, recorded in `provenance/manifest.json`;
+`npm run provenance:verify` re-checks every copied file against it. See [VERSIONING.md](VERSIONING.md) for how releases map to
+protocol versions. Re-syncing (`npm run sync:core`) needs the protocol repository and is done by MOONA's maintainers.
 
 ## License and contacts
 

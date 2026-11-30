@@ -1,7 +1,7 @@
 /**
  * The plumbing `07-base-create.ts` and `08-base-buy.ts` share: pick the Base ingress deployment from the registry, require the
- * executor, and print a prepared (unsent) transaction. Both examples stop with a clear message while the registry lists no
- * ingress deployment, which is the case until MOONA deploys.
+ * executor, and print a prepared (unsent) transaction. Both examples stop with a clear message when the registry lists no
+ * ingress deployment.
  */
 import { getAddress, isAddress, isAddressEqual, zeroAddress, type Address, type Hex } from 'viem';
 import { createClient, assertChain } from './client.ts';

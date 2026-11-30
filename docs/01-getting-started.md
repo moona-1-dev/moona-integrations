@@ -24,7 +24,8 @@
 
   The measurements, their date and their limits are in [10](10-limitations-and-open-items.md#public-rpc-prerequisites).
 - Node.js 22 or later and `npm install` to run the examples. The only runtime dependency is `viem`.
-- For Base-originated activity, an RPC for Base as well.
+- For the Base examples (`07`, `08`): Across's public `suggested-fees` endpoint, optionally with your own key in `ACROSS_API_KEY`
+  ([07](07-cross-chain.md#the-across-api)).
 - Nothing in this repository calls a MOONA server. Discovery, token data, trade history, metrics, Robinhood Chain trading and
   cross-chain tracking read the chain. **Base-originated creates, buys and sells** are permissionless to initiate at the
   contract level and the examples build them without sending anything, but settling a Base buy or sell needs an executor
@@ -41,8 +42,8 @@
   (`marketChainId`, `marketVersionId`) and names the ingress, its funding adapter and the asset it funds in.
 - **`external`:** contracts MOONA did not deploy (Uniswap v4 PoolManager, Universal Router, V4 Quoter, StateView, Permit2,
   Multicall3, the Across SpokePool), each with where the protocol repository records it.
-- **Not deployed:** `deployment.status` is `not-deployed` and the list is empty. The schema refuses a populated list under
-  that status, so a half-filled file cannot validate.
+- **A chain with no deployment** has `deployment.status` `not-deployed` and an empty list, and the examples stop with
+  `registry not populated`. The schema refuses a populated list under that status, so a half-filled file cannot validate.
 
 Rules for using it:
 
@@ -64,26 +65,26 @@ proxy that Across governance can upgrade.
 | `registry/` | per-chain registry and `registry.schema.json` | schema authored here, data generated |
 | `vendor/core/` | pure helper modules and test vectors copied from the protocol repository; the code is unchanged, and the only edits are to comments (`scripts/comment-rewrites.ts`, proven by `scripts/comment-guard.ts`) | no |
 | `provenance/manifest.json` | protocol commit and sha256 of every synced file | no |
-| `examples/` | thirteen scripts and `_shared/` (registry loader, client, log paging, ingress plan, execution rules) | yes |
-| `fixtures/`, `test/` | figures from the protocol's own tests, and the offline tests | yes |
+| `examples/` | thirteen scripts and `_shared/` (registry loader, client, launch lookup, log paging, ingress plan, execution rules) | yes |
+| `fixtures/`, `test/` | figures from the protocol's own tests, the metadata of the mainnet test tokens, and the offline tests | yes |
 | `scripts/` | sync, registry validation, provenance check, link check | yes |
 
 ## What is available when
 
-| Capability | Files | Tested offline | Exercised against the deployed contracts (2026-11-29) | Not in V1 |
+| Capability | Files | Tested offline | Exercised against the deployed contracts (2026-11-29/30) | Not in V1 |
 | --- | --- | --- | --- | --- |
-| Discover launches, version registry, dedup | [02](02-discovery.md), `examples/01-discover-launches.ts` | decoding and dedup | mainnet (read) and forks | |
-| Token reads and metadata check | [03](03-token-data.md), `examples/02-token-info.ts` | metadata verification | forks, on a curve and a graduated launch | |
-| Trades across curve and pool | [04](04-trades-and-graduation.md), `examples/04-index-trades.ts` | a recorded graduation and the protocol's test vectors | forks: curve buy and sell, the graduating buy, v4 buy and sell | |
-| Price, market cap, liquidity, volume, candles | [05](05-market-metrics.md), `examples/05-market-metrics.ts` | yes | forks, before and after graduation | |
-| Quote and build CREATE, BUY, SELL | [06](06-building-transactions.md), `examples/03-quote-and-build.ts` | calldata builders | mainnet: a CREATE as an `eth_call`; forks: every built transaction sent, Permit2 approvals included | |
-| Track a Base create or buy end to end | [07](07-cross-chain.md), `examples/06-track-cross-chain.ts` | status rules | mainnet (read) | a Base sell has no tracker |
-| Initiate a Base-originated create, buy or sell | [07](07-cross-chain.md), `examples/07-base-create.ts`, `08-base-buy.ts`, `09-base-sell-sign.ts` | builders, the request codec and its golden vectors | mainnet: a CREATE planned from live quotes; forks: a CREATE request sent on Base, a BUY planned, a SELL signed. Nothing is sent by the examples; settlement needs an executor you run (none is in this repository) | |
-| Settle and recover a Base-originated request without MOONA's executor | [11](11-independent-execution.md), `examples/10-settle-request.ts`, `11-execute-sell.ts`, `12-recover-origin-leg.ts`, `13-redeliver-authorization.ts` | the decision rules and the builders, against fake clients | forks: a Base SELL executed by an independent executor; decisions on a real request. Each example decides for one caller and simulates with `eth_call`; nothing is sent | gas of `tryCreate` and `tryBuy` UNMEASURED; permissionless LayerZero re-delivery INFERRED |
+| Discover launches, version registry, dedup | [02](02-discovery.md), `examples/01-discover-launches.ts` | decoding and dedup | mainnet: the two test launches; forks | |
+| Token reads and metadata check | [03](03-token-data.md), `examples/02-token-info.ts` | metadata verification | mainnet: the test launches (curve phase); forks: a curve and a graduated launch | |
+| Trades across curve and pool | [04](04-trades-and-graduation.md), `examples/04-index-trades.ts` | a recorded graduation and the protocol's test vectors | mainnet: curve buys and sells, direct and from Base; forks: the graduating buy, v4 buy and sell | |
+| Price, market cap, liquidity, volume, candles | [05](05-market-metrics.md), `examples/05-market-metrics.ts` | yes | mainnet: curve phase; forks: before and after graduation | |
+| Quote and build CREATE, BUY, SELL | [06](06-building-transactions.md), `examples/03-quote-and-build.ts` | calldata builders | mainnet: a launch, a curve buy and a curve sell sent; forks: every built transaction sent, Permit2 approvals and v4 included | |
+| Track a Base create or buy end to end | [07](07-cross-chain.md), `examples/06-track-cross-chain.ts` | status rules | mainnet: a real CREATE and BUY, both read as `executed` | a Base sell has no tracker |
+| Initiate a Base-originated create, buy or sell | [07](07-cross-chain.md), `examples/07-base-create.ts`, `08-base-buy.ts`, `09-base-sell-sign.ts` | builders, the request codec and its golden vectors | mainnet: a CREATE and a BUY sent on Base, a SELL signed; forks: the same. The examples send nothing; settlement is the requester's own call or an executor's ([11](11-independent-execution.md)) | |
+| Settle and recover a Base-originated request without MOONA's executor | [11](11-independent-execution.md), `examples/10-settle-request.ts`, `11-execute-sell.ts`, `12-recover-origin-leg.ts`, `13-redeliver-authorization.ts` | the decision rules and the builders, against fake clients | mainnet: `tryCreate`, `tryBuy` and `executeSell` sent by the requesting account; forks: a SELL by an independent executor. Each example decides for one caller and simulates with `eth_call`; nothing is sent | recovery paths not run on mainnet; permissionless LayerZero re-delivery INFERRED |
 | Public REST, WebSocket, SDK | [09](09-no-public-api.md) | | | not in V1 |
 | Event specification and ABIs | [08](08-events.md), `abis/` | available | available | |
 
-No real MOONA trade or cross-chain request has been made on mainnet yet: see [10](10-limitations-and-open-items.md#deployment-and-what-has-been-exercised).
+What ran on mainnet, what only on forks (graduation, Uniswap v4 trading) and the transactions themselves: [10](10-limitations-and-open-items.md#deployment-and-what-has-been-exercised).
 
 ## Commands
 
@@ -94,4 +95,4 @@ No real MOONA trade or cross-chain request has been made on mainnet yet: see [10
 | `npm run registry:validate` | validate `registry/*.json` against the schema |
 | `npm run provenance:verify` | recompute every synced file's sha256 against the manifest |
 | `npm run example:discover \| token \| build \| trades \| metrics \| xchain \| base-create \| base-buy \| base-sell \| settle \| execute-sell \| recover-origin \| redeliver` | the thirteen examples; arguments are in each file's header |
-| `npm run sync:core -- --core <path>` | re-sync from a protocol checkout; see [VERSIONING.md](../VERSIONING.md) |
+| `npm run sync:core -- --core <path>` | MOONA maintainers only: re-sync from the protocol repository; see [VERSIONING.md](../VERSIONING.md) |

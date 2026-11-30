@@ -10,9 +10,15 @@ Format: one entry per release, naming the protocol commit it was synced from and
   2026-11-29; addresses and runtime code hashes come from the protocol's deployment record.
 - ABIs unchanged. `vendor/core/metadata.ts` gains the protocol's metadata-document check (`verifiedTokenMetadataDocument`) and
   exports its base32 and varint readers; one comment rewrite added for it.
-- The examples were run against the deployed contracts: read-only on mainnet, and on local forks of both chains, where every
-  transaction they build was sent (launch, curve trades, graduation, v4 trades, a Base CREATE request, a Base SELL executed by an
-  independent executor). No real MOONA trade has been made on mainnet yet. `docs/01` and `docs/10` say what ran where.
+- The examples were run against the deployed contracts: on local forks of both chains, where every transaction they build was
+  sent (launch, curve trades, graduation, v4 trades, a Base CREATE request, a Base SELL executed by an independent executor), and
+  on mainnet, where one test account sent the transactions they built (a launch, a curve buy and sell, a CREATE and a BUY from
+  Base settled with `tryCreate` and `tryBuy`, a Base SELL executed with `executeSell`), with no MOONA server or executor involved.
+  `docs/10` lists the transactions; `docs/01` and `docs/10` say what ran where. Graduation and v4 trading remain fork-only.
+- `fixtures/mainnet-test-tokens/`: the byte-exact metadata documents and image of the two mainnet test tokens, checked offline
+  against their on-chain hashes and CIDs (`test/test-token-metadata.test.ts`).
+- Documentation reviewed for an external integrator: duplicated and outdated statements removed, gas figures measured on
+  mainnet, the Across API's status, the Base reorg depth, and no reference to files outside this repository.
 - MOONA's executor address is not published (it is not in the registry): the earlier "published at deployment, pending" wording
   is corrected everywhere.
 - Tests that asserted the empty pre-deployment registry now use an explicit not-deployed registry, so the examples' refusal on a
@@ -51,9 +57,9 @@ Format: one entry per release, naming the protocol commit it was synced from and
 - `docs/07`, `docs/10`: how MOONA's executor behaves at the recorded commit (finds Base requests from events, settles any
   CREATE and any BUY naming it, no public intake for SELL signatures; not yet a commitment, address unpublished), and how a CREATE
   supplies its own metadata.
-- Independent execution of Base CREATE, BUY and SELL (owner decision 2026-11-27: existing signed SELL intents with independent execution; the
-  seller settling on Robinhood Chain themselves is the documented fallback; no new contract, no SELL board, no public API, no SDK; the
-  contract baseline is unchanged). New `docs/11-independent-execution.md`: how an integrator binds its own executor (BUY `payment.executor`,
+- Independent execution of Base CREATE, BUY and SELL with the existing signed SELL intents (the seller settling on Robinhood Chain
+  themselves is the documented fallback; no new contract, no public intake for SELL signatures, no public API, no SDK; the contracts are
+  unchanged). New `docs/11-independent-execution.md`: how an integrator binds its own executor (BUY `payment.executor`,
   SELL nonce bits 96 to 255, CREATE carries one that is not enforced), SELL settlement preconditions, recovery at every failure point (Across
   never fills, LayerZero not delivered, executor down, every SELL failure), who pays what, the zero reward, executor availability limits, and
   operating when MOONA's infrastructure is offline. `docs/07` and `docs/10` now point there instead of repeating it. Four single-shot examples

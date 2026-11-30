@@ -7,7 +7,7 @@ export function runMain(metaUrl: string, main: () => Promise<void>): void {
   const entry = process.argv[1];
   if (!entry || pathToFileURL(path.resolve(entry)).href !== metaUrl) return;
   main().catch((error: unknown) => {
-    // An unpopulated registry is an expected state before mainnet, not a bug: say so plainly and exit non-zero.
+    // A chain with no deployment in the registry is an expected state, not a bug: say so plainly and exit non-zero.
     console.error(error instanceof RegistryNotPopulatedError ? `${error.name}: ${error.message}` : error);
     process.exitCode = 1;
   });

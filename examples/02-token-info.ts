@@ -7,15 +7,16 @@
  * the curve's state, and `MetadataAnchored` (the `ipfs://` URI and the keccak-256 of the exact document bytes).
  * MOONA publishes no gateway for integrators: pass your own with --gateway, or only the URI and hash are shown.
  */
-import { getAbiItem, keccak256, type Address, type Hex, type PublicClient } from 'viem';
+import { getAbiItem, keccak256, type Address, type Hex } from 'viem';
 import { moonaCurveAbi } from '../abis/MoonaCurve.ts';
 import { moonaFactoryAbi } from '../abis/MoonaFactory.ts';
 import { moonaTokenAbi } from '../abis/MoonaToken.ts';
 import { metadataGatewayResourceUrl, parseCanonicalTokenMetadata, TOKEN_METADATA_MAX_BYTES, type CanonicalTokenMetadata } from '../vendor/core/metadata.ts';
 import { assertChain, createClient } from './_shared/client.ts';
+import { findLaunch } from './_shared/launch.ts';
 import { getLogsPaged, settledBlock } from './_shared/logs.ts';
 import { json, parseArgs, runMain } from './_shared/main.ts';
-import { loadRegistry, MARKET_CHAIN_ID, requireVersions, type MoonaVersion } from './_shared/registry.ts';
+import { loadRegistry, MARKET_CHAIN_ID, requireVersions } from './_shared/registry.ts';
 import { decodeEventLog } from 'viem';
 
 export interface MetadataCheck {
@@ -37,14 +38,6 @@ export function checkMetadata(bytes: Uint8Array, anchoredHash: Hex): MetadataChe
   }
 }
 
-async function findVersion(client: PublicClient, versions: readonly MoonaVersion[], curve: Address): Promise<MoonaVersion | null> {
-  for (const version of versions) {
-    const launch = await client.readContract({ address: version.factory, abi: moonaFactoryAbi, functionName: 'launchOf', args: [curve] });
-    if (launch.exists) return version;
-  }
-  return null;
-}
-
 async function main(): Promise<void> {
   const { positional, flags } = parseArgs(process.argv.slice(2));
   const curve = positional[0] as Address | undefined;
@@ -54,9 +47,7 @@ async function main(): Promise<void> {
   const client = createClient(registry);
   await assertChain(client, registry);
 
-  const version = await findVersion(client, versions, curve);
-  if (!version) throw new Error(`${curve} is not a launch of any registered factory version`);
-  const launch = await client.readContract({ address: version.factory, abi: moonaFactoryAbi, functionName: 'launchOf', args: [curve] });
+  const { version, launch } = await findLaunch(client, versions, curve);
   const token = launch.token;
   const read = <T extends 'name' | 'symbol' | 'decimals' | 'totalSupply' | 'creatorVault' | 'graduated'>(functionName: T) =>
     client.readContract({ address: token, abi: moonaTokenAbi, functionName });

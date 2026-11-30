@@ -5,13 +5,13 @@
  *   npm run example:redeliver -- --commitment 0x<64 hex> --tx 0x<Base transaction of the request> --caller 0x.. [--deployment <id>]
  *
  * Why this exists: a request needs two legs on Robinhood Chain, the Across fill and the LayerZero authorization. LayerZero's own
- * executor normally delivers the authorization. If it does not, the protocol's own executor re-delivers it by calling the endpoint's
- * `lzReceive` with the packet from the ingress's `PacketSent` log (core `apps/xchain/src/chain/ports.viem.ts`, case `lz-receive`).
+ * executor normally delivers the authorization. If it does not, anyone may try to re-deliver it by calling the endpoint's
+ * `lzReceive` with the packet from the ingress's `PacketSent` log; MOONA's own executor recovers this way.
  * The adapter's `lzReceive` accepts only the endpoint as its caller, so the call goes to the endpoint, not the adapter.
  *
  * STATUS OF WHAT THIS RELIES ON. The adapter's guards are source-verified. What the ENDPOINT requires (a verified payload for this
  * nonce, earlier nonces verified first, any account allowed to call `lzReceive`) is INFERRED from LayerZero's published interface and
- * from the protocol's recovery call and fork tests; the endpoint's source is not in the protocol repository. The simulation is the
+ * from fork tests; the endpoint is LayerZero's code, not MOONA's. The simulation is the
  * check: a revert (`LZ_PayloadHashNotFound`, `LZ_InvalidNonce`, `LZ_Unauthorized`...) means do not send.
  *
  * If the request has expired, delivering the authorization no longer helps: use `10-settle-request.ts` for `tryRefund`.

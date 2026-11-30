@@ -18,7 +18,6 @@
 import fs from 'node:fs';
 import { decodeEventLog, getAbiItem, getAddress, type Address, type Hex } from 'viem';
 import { moonaCurveAbi } from '../abis/MoonaCurve.ts';
-import { moonaFactoryAbi } from '../abis/MoonaFactory.ts';
 import { moonaGraduatorAbi } from '../abis/MoonaGraduator.ts';
 import { moonaLockerAbi } from '../abis/MoonaLocker.ts';
 import { moonaTokenAbi } from '../abis/MoonaToken.ts';
@@ -27,9 +26,10 @@ import { marketPriceX18, priceX18FromSqrtPriceX96 } from '../vendor/core/pool-pr
 import { priceX18 } from '../vendor/core/price.ts';
 import type { TradeRow } from './04-index-trades.ts';
 import { assertChain, createClient } from './_shared/client.ts';
+import { findLaunch } from './_shared/launch.ts';
 import { getLogsPaged, settledBlock } from './_shared/logs.ts';
 import { json, parseArgs, runMain } from './_shared/main.ts';
-import { loadRegistry, MARKET_CHAIN_ID, requireExternal, requireVersions, type MoonaVersion } from './_shared/registry.ts';
+import { loadRegistry, MARKET_CHAIN_ID, requireExternal, requireVersions } from './_shared/registry.ts';
 import { stateViewAbi } from './_shared/v4-external.ts';
 import { v4PoolId } from '@moona/chain/v4-pool';
 
@@ -137,16 +137,7 @@ async function snapshot(curve: Address): Promise<void> {
   const client = createClient(registry);
   await assertChain(client, registry);
 
-  let version: MoonaVersion | undefined;
-  let token: Address | undefined;
-  for (const candidate of versions) {
-    const launch = await client.readContract({ address: candidate.factory, abi: moonaFactoryAbi, functionName: 'launchOf', args: [curve] });
-    if (launch.exists) {
-      version = candidate;
-      token = launch.token;
-    }
-  }
-  if (!version || !token) throw new Error(`${curve} is not a launch of any registered factory version`);
+  const { version, launch: { token } } = await findLaunch(client, versions, curve);
   const block = await client.getBlockNumber();
   const at = { blockNumber: block };
   const c = <F extends 'graduated' | 'phantomQuote' | 'trackedQuote' | 'trackedTokens' | 'graduationThreshold'>(functionName: F) =>

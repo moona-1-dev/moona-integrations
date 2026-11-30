@@ -1,2 +1,6 @@
 * text=auto eol=lf
 *.json text eol=lf
+
+# Byte-exact metadata documents: their keccak-256 and CID are anchored on chain.
+fixtures/mainnet-test-tokens/*.json -text
+fixtures/mainnet-test-tokens/*.jpg binary

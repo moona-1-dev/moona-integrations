@@ -26,9 +26,10 @@ import { moonaRHReceiverAbi } from '../abis/MoonaRHReceiver.ts';
 import { buyReserveQuote, priceX18, priceX18FromSqrtPriceX96, sellReserveQuote } from '../vendor/core/price.ts';
 import { normalizeV4Swap, poolManagerSwapAbi, v4TraderFill } from '../vendor/core/v4-swap.ts';
 import { assertChain, createClient } from './_shared/client.ts';
+import { findLaunch } from './_shared/launch.ts';
 import { byChainOrder, dedupeLogs, getLogsPaged, logKey, settledBlock } from './_shared/logs.ts';
 import { json, parseArgs, runMain } from './_shared/main.ts';
-import { loadRegistry, MARKET_CHAIN_ID, requireExternal, requireVersions, type MoonaVersion } from './_shared/registry.ts';
+import { loadRegistry, MARKET_CHAIN_ID, requireExternal, requireVersions } from './_shared/registry.ts';
 
 export interface TradeRow {
   readonly key: string;
@@ -93,7 +94,7 @@ export interface TradeInputs {
 /**
  * The curve's pricing state right after the launch transaction, from immutables and the `Launched` event:
  * `trackedQuote` starts at 0 and the Creator Buy adds its net quote; `trackedTokens` starts at
- * `totalSupplyAtLaunch - reservedTokens` and the Creator Buy removes its tokens (core MoonaCurve.sol L327-328, L586-588).
+ * `totalSupplyAtLaunch - reservedTokens` and the Creator Buy removes its tokens (`MoonaCurve`'s initialization and Creator Buy).
  */
 export function seedReserves(i: { phantomQuote: bigint; totalSupplyAtLaunch: bigint; reservedTokens: bigint; creatorAllocationNetQuote: bigint; creatorAllocationTokens: bigint }): Reserves {
   return { q: i.phantomQuote + i.creatorAllocationNetQuote, t: i.totalSupplyAtLaunch - i.reservedTokens - i.creatorAllocationTokens };
@@ -210,11 +211,7 @@ async function main(): Promise<void> {
   const maxRange = registry.getLogsMaxRange;
   const toBlock = flags.has('to-block') ? BigInt(flags.get('to-block') ?? '0') : settledBlock(await client.getBlockNumber(), registry.finality.reorgDepthBlocks);
 
-  let version: MoonaVersion | undefined;
-  for (const candidate of versions) {
-    if ((await client.readContract({ address: candidate.factory, abi: moonaFactoryAbi, functionName: 'launchOf', args: [curve] })).exists) version = candidate;
-  }
-  if (!version) throw new Error(`${curve} is not a launch of any registered factory version`);
+  const { version } = await findLaunch(client, versions, curve);
   const fromBlock = flags.has('from-block') ? BigInt(flags.get('from-block') ?? '0') : BigInt(version.deploymentBlock);
   const launchedEvent = getAbiItem({ abi: moonaFactoryAbi, name: 'Launched' });
   const [launchedLog] = await getLogsPaged(client, registry.chainId, { address: version.factory, event: launchedEvent, args: { curve }, fromBlock, toBlock, maxRange });

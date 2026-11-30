@@ -34,7 +34,7 @@ const outcome = (terminal: number, withMarket = true) => rh('Outcome', { termina
 const refunded = (amount: bigint) => rh('Refunded', { beneficiary: buyer, amount });
 const recovered = (amount: bigint) => makeLog(moonaRefundEscrowAbi, 'Recovered', { identity: commitment, beneficiary: buyer, amount }, meta(escrow));
 
-const origin = { kind: 'buy' as const, creator: buyer, refundEscrow: escrow, principal, fundingInput, expiry: 0n, fillDeadline: 0n };
+const origin = { transactionHash: null, blockNumber: null, kind: 'buy' as const, creator: buyer, refundEscrow: escrow, principal, fundingInput, expiry: 0n, fillDeadline: 0n };
 const status = (logs: ReturnType<typeof rh>[], recoveredAmounts: bigint[] = []) =>
   reportRequest(origin, foldMarketLeg(4663, logs), sumRecovered(8453, recoveredAmounts.map(recovered))).status;
 
@@ -109,6 +109,8 @@ test('Requested decodes to the origin leg, and a payload that is not the canonic
   const log = makeLog(moonaBaseIngressAbi, 'Requested', { commitment, creator: buyer, fundingTicket: word, request, ticket, refundEscrow: escrow }, meta(ingress, 5n));
   const decoded = decodeRequested(log);
   assert.equal(decoded.kind, 'buy');
+  assert.equal(decoded.transactionHash, log.transactionHash);
+  assert.equal(decoded.blockNumber, log.blockNumber);
   assert.equal(decoded.principal, principal);
   assert.equal(decoded.fundingInput, fundingInput);
   assert.equal(decoded.refundEscrow, escrow);

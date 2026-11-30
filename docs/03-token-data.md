@@ -31,6 +31,9 @@ The chain stores a **hash and a URI**, never the document.
   invalid. The protocol's constants: the document is at most 32 KiB; the image at most 2 MiB and PNG, JPEG or WebP.
 - MOONA publishes no IPFS gateway for integrators. Resolve the CID through a gateway you trust. The vendored
   `metadataGatewayResourceUrl` refuses non-CID values and non-http(s) gateways.
+- The metadata of MOONA's two mainnet integration test tokens is in
+  [`fixtures/mainnet-test-tokens/`](../fixtures/mainnet-test-tokens/README.md), byte-exact, with its CIDs and hashes. It is
+  not retrievable over IPFS until MOONA's own IPFS node runs; use these files to test a resolver meanwhile.
 - Launches made with `launchAndAllocate` (no URI) have only the hash.
 
 All of these rules are in [`vendor/core/metadata.ts`](../vendor/core/metadata.ts), copied unchanged from the protocol

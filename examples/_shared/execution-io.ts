@@ -10,17 +10,16 @@ import { moonaRHReceiverAbi } from '../../abis/MoonaRHReceiver.ts';
 import { moonaTokenAbi } from '../../abis/MoonaToken.ts';
 import { AUTHORIZE, decodePacket, isCanonicalAuthMessage, type LzPacket } from '../../vendor/core/codec.ts';
 import type { PreparedTx } from './ingress-cli.ts';
-import type { ChainRegistry, MoonaVersion } from './registry.ts';
+import type { MoonaVersion } from './registry.ts';
 
 // ---------------------------------------------------------------------------------------------------------------------------
 // LayerZero EndpointV2: the public interface fragment the protocol's own recovery uses.
 // ---------------------------------------------------------------------------------------------------------------------------
 
 /**
- * Fragments of LayerZero's public `EndpointV2` interface. The protocol's own executor calls exactly `lzReceive` for recovery
- * (core `apps/xchain/src/chain/ports.viem.ts`, its `lz-receive` case), restricted by its send policy to a packet from the bound
- * ingress to the Robinhood Chain authorization adapter (`send-policy.ts`). The endpoint's source is not in the protocol repository:
- * treat everything this fragment implies about the endpoint as INFERRED from LayerZero's published interface and that recovery call.
+ * Fragments of LayerZero's public `EndpointV2` interface. MOONA's own executor calls exactly `lzReceive` for recovery, only for a
+ * packet from the bound ingress to the Robinhood Chain authorization adapter. The endpoint is LayerZero's code, not MOONA's: treat
+ * everything this fragment implies about the endpoint as INFERRED from LayerZero's published interface.
  */
 export const endpointV2Abi = [
   {
@@ -115,10 +114,6 @@ export function requireBytes32(flag: string, value: string | undefined): Hex {
 export function requireCaller(value: string | undefined): Address {
   if (!value || !isAddress(value, { strict: false })) throw new Error('--caller <address> is required: the account that would send the transaction (an eth_call is made from it)');
   return getAddress(value);
-}
-
-export function chainRpcNote(registry: ChainRegistry): string {
-  return `RPC: set MOONA_RPC_${registry.chainId} (bring your own)`;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------------

@@ -60,16 +60,13 @@ address can fail well under 10,000 blocks: halve it and retry. See [10](10-limit
 
 What the registry records, and what MOONA's reference indexer does, are different, and both are stated here.
 
-- Robinhood Chain: registry `finality.reorgDepthBlocks` is **200** blocks (about 20 s at 100 ms blocks). Base: **64** blocks
-  (the registry's `blockTimeMs` of 2000, copied from the protocol's chain configuration, would make that about 128 s; block headers read on 2026-11-27 showed about 0.2 s per
-  Base block, which would make it about 13 s: measure it before relying on either). Depths are in each chain's own blocks and
-  are not interchangeable.
-- `hasSafeFinalizedTags` is `null` for Robinhood Chain, meaning unverified. The official endpoint served both tags when probed
-  on 2026-11-27, about 10 to 20 minutes behind head ([10](10-limitations-and-open-items.md#public-rpc-prerequisites)). That is an
-  observation, not a guarantee. Use the `finalized` tag for anything that credits value if your provider serves it.
-- MOONA's reference indexer runs on a framework whose reorg window is 30 to 60 blocks, **not** the registry's 200; the
-  difference is an accepted risk of that indexer (see [10](10-limitations-and-open-items.md#finality)). If you need to be
-  safer than they are, wait the registry depth before treating a row as settled. The examples read up to `head - reorgDepthBlocks`.
+- Robinhood Chain: registry `finality.reorgDepthBlocks` is **200** blocks (about 20 s at 100 ms blocks). Base: **900** blocks
+  (about 180 s at 200 ms blocks). Depths are in each chain's own blocks and are not interchangeable.
+- Both chains serve the `safe` and `finalized` tags (`hasSafeFinalizedTags: true`). Use `finalized` for anything that credits
+  value, if your provider serves it.
+- The examples read up to `head - reorgDepthBlocks`, so a launch or trade appears in their output only once it is that deep
+  (pass `--to-block` to read closer to the head). MOONA's own indexer protects a shorter window on Robinhood Chain (see
+  [10](10-limitations-and-open-items.md#finality)); wait the registry depth before treating a row as settled.
 - Roll back per chain: the two chains reorg on different schedules. Never store one row that spans both. A cross-chain
   request is two legs on two chains joined by an id, each rolled back on its own.
 - Never cache chain state without the block it was read at.
@@ -78,4 +75,4 @@ What the registry records, and what MOONA's reference indexer does, are differen
 
 `discoverLaunches` in the example: for each version, page `Launched` and `MetadataAnchored` from the factory between
 `deploymentBlock` (or `--from-block`) and the settled head, decode with the factory ABI, join metadata by curve, and
-return one record per curve. With an empty registry it stops with `registry not populated for chain 4663`.
+return one record per curve.

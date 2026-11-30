@@ -37,6 +37,9 @@ file's code is shown to be the protocol's code, and it refuses a comment that st
 
 ## Re-syncing from a new protocol commit
 
+MOONA maintainers only: it needs a checkout of the protocol repository, which is not public. An integrator never runs it;
+`npm run provenance:verify` is the check available to everyone.
+
 ```sh
 # 1. In a checkout of the protocol repository at the commit to sync (clean tree), build the contracts:
 #      cd packages/contracts && forge build
@@ -54,6 +57,8 @@ path is hardcoded.
 
 ## Filling the registry after deployment
 
+MOONA maintainers only, like the re-sync.
+
 1. The protocol's deployment tooling writes the deployed addresses, `deploymentBlock`s and runtime code hashes into the
    protocol's chain registry. Nothing is typed by hand.
 2. Re-sync (above) from the protocol commit that holds them. The registry generator copies each version's integration
@@ -61,8 +66,9 @@ path is hardcoded.
    `registry/registry.schema.json` before writing.
 3. `npm run check`, then release a minor version noting the new factory version or ingress deployment.
 
-No document, example or test contains a MOONA address, so nothing else changes. Examples read the registry and, while it is
-empty, stop with `registry not populated for chain <id>`.
+No document, example or test contains a MOONA contract address (`docs/10` names the mainnet test tokens and their transactions
+only as examples), so nothing else changes. Examples read the registry and, for a chain with no deployment, stop with
+`registry not populated for chain <id>`.
 
 ## What is deliberately not here
 

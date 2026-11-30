@@ -36,6 +36,9 @@ const ticketType = [getAbiItem({ abi: moonaAcrossV3AdapterAbi, name: 'deposit' }
 const ACTIONS: Record<number, 'create' | 'buy' | undefined> = { 1: 'create', 2: 'buy' };
 
 export interface OriginLeg {
+  /** The Base transaction that made the request, and its block. */
+  readonly transactionHash: Hex | null;
+  readonly blockNumber: bigint | null;
   readonly kind: 'create' | 'buy';
   readonly creator: Address;
   readonly refundEscrow: Address;
@@ -58,6 +61,7 @@ export function decodeRequested(log: Log): OriginLeg {
   if (!kind) throw new Error(`Requested.request declares action ${request.action}, which is neither CREATE nor BUY`);
   const [ticket] = decodeAbiParameters(ticketType, args.ticket);
   return {
+    transactionHash: log.transactionHash, blockNumber: log.blockNumber,
     kind, creator: args.creator, refundEscrow: args.refundEscrow, principal: request.principal,
     fundingInput: ticket.relay.inputAmount, expiry: BigInt(request.expiry), fillDeadline: BigInt(ticket.relay.fillDeadline),
   };

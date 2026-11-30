@@ -15,14 +15,16 @@ calldata and simulates it with `eth_call`. None loops, scans, stores anything or
 | [`12-recover-origin-leg.ts`](../examples/12-recover-origin-leg.ts) | `MoonaRefundEscrow.release` and `collectDeferredRefund` | Base |
 | [`13-redeliver-authorization.ts`](../examples/13-redeliver-authorization.ts) | `EndpointV2.lzReceive` for the request's authorization packet | Robinhood Chain |
 
-All four stop with `RegistryNotPopulatedError` while the registry is empty. They do not replace [`06`](../examples/06-track-cross-chain.ts)
-(tracking) or the builders `07` to `09` (initiating). This repository ships **no executor**: the examples decide and simulate for one
-caller and leave sending to that caller.
+They do not replace [`06`](../examples/06-track-cross-chain.ts) (tracking) or the builders `07` to `09` (initiating). This
+repository ships **no executor**: the examples decide and simulate for one caller and leave sending to that caller.
 
-Labels, as elsewhere: **VERIFIED** = read in the protocol's source at the commit in
-[`provenance/manifest.json`](../provenance/manifest.json); **INFERRED** = follows from verified source but was not read or run;
-**UNVERIFIED** = needs a source this repository does not have (LayerZero or Across code, a live network); **UNMEASURED** = no
-measurement exists at the recorded commit. Nothing here has been run on a live MOONA deployment.
+Labels on this page: **VERIFIED** = read in MOONA's contract source at the commit recorded in
+[`provenance/manifest.json`](../provenance/manifest.json), the commit this repository's ABIs and code hashes come from;
+**INFERRED** = follows from that source but was not read or run; **UNVERIFIED** = depends on code outside MOONA's contracts
+(LayerZero, Across); **UNMEASURED** = no measurement exists. On mainnet, `tryCreate`, `tryBuy` and `executeSell` have each been
+run once by the requesting account itself, and one SELL's return leg was paid on Base
+([10](10-limitations-and-open-items.md#deployment-and-what-has-been-exercised)). The recovery paths below (an unfilled request, a
+re-delivery, a refund, a cancelled or lapsed intent) have not been run on mainnet.
 
 ## Who executes what, and how a request binds its executor
 
@@ -115,9 +117,8 @@ The authorization is normally delivered by LayerZero's own executor. If it is no
   transaction that made the request). `receiver` is the Robinhood Chain authorization adapter (registry `rhAuth`). The adapter accepts
   only the endpoint as its caller, and checks the origin, the peer, its configuration and that the guid was not delivered. VERIFIED
   for those adapter guards. That **any account** may call the endpoint once the packet is verified, and what the endpoint requires
-  first, is **INFERRED**: the endpoint is not in the protocol's source. The reference is the protocol's own recovery, which sends exactly this
-  call (core `apps/xchain/src/chain/ports.viem.ts`, its `lz-receive` case; allowed by `send-policy.ts`). Its fork tests record
-  `LZ_InvalidNonce` when packets of one sender were delivered out of Base's send order, so deliver in send order. Simulate first: the
+  first, is **INFERRED** from LayerZero's public `EndpointV2` interface: the endpoint is LayerZero's code, not MOONA's. Deliver the
+  packets of one sender in Base's send order: on forks, an out-of-order delivery failed with `LZ_InvalidNonce`. Simulate first: the
   example does, and a revert means do not send. A value of zero is enough for a request with a zero reward (INFERRED).
 - **Or let it expire.** After `expiry` anyone may call `tryRefund(commitment)`: the principal comes back as **WETH on Robinhood Chain** to
   `refundTo`, and a surplus (duplicate or late funding) with it. The requester needs gas on that chain to move the WETH.
@@ -147,8 +148,9 @@ Nothing has moved until `executeSell` succeeds, so each failure leaves the selle
 - **An executor that is down** cannot be replaced for that intent: it is bound by the signed nonce. Let it lapse and sign a new intent naming another executor, or self-submit.
 - **The return leg is not filled by Across.** The executor's call succeeded and the proceeds were deposited to Across with the seller as
   both depositor and recipient. If no relayer fills it before the router's `fillWindow()`, Across refunds the depositor, the seller,
-  **on Robinhood Chain**, as WETH. The router's source and the protocol's specification state this; that Across does it, and when, is Across's behaviour: UNVERIFIED live.
-  A Base-only seller needs Robinhood Chain gas to move it.
+  **on Robinhood Chain**, as WETH. That the seller is the depositor and `fillWindow()` the fill deadline is the router's code
+  (VERIFIED); that Across then refunds, and when, is Across's behaviour (UNVERIFIED). A Base-only seller needs Robinhood Chain gas to move it. The one return leg sent on mainnet was filled on
+  Base within about 15 seconds (2026-11-30), so this refund has not been observed.
 
 Selling on Robinhood Chain directly (`curve.sell`, or the pool) is also always open, with no bridge; see [06](06-building-transactions.md).
 
@@ -156,7 +158,7 @@ Selling on Robinhood Chain directly (`curve.sell`, or the pool) is also always o
 
 | Cost | Paid by | How much |
 | --- | --- | --- |
-| Base gas of `create` or `buy` | the initiator, in one Base transaction | UNMEASURED at the recorded commit |
+| Base gas of `create` or `buy` | the initiator, in one Base transaction | mainnet, one run each: `buy` 901,841; `create` 949,918 |
 | LayerZero messaging fee | the initiator, in the same transaction, on top of `fundingInput` | exactly the endpoint's `quote` for the authorization message, to the wei (`msg.value == fundingInput + messagingFee`) |
 | Across relay fee | the initiator, **inside** `fundingInput - principal`: the deposit takes `fundingInput` in and delivers exactly `principal` | Across's quote, plus the margin you choose |
 | Robinhood Chain gas of `tryCreate`, `tryBuy`, `executeSell`, `tryRefund`, `claimUnusedBudget`, a re-delivery | whoever sends it; nobody reimburses them | see below |
@@ -164,18 +166,14 @@ Selling on Robinhood Chain directly (`curve.sell`, or the pool) is also always o
 | SELL return fee | the seller, withheld from the proceeds | `bridgeFee` chosen by the executor, at most the signed `maxBridgeFee`; the binding floor minus the fee must stay at or above the router's `bridgeFloor()` |
 | Execution reward | nobody | **0** |
 
-- **The reward is zero.** The builders set `executionBudget = executionReward = deliveryValue()` (the ingress refuses any other budget),
-  which the protocol's V1 options set to zero; its deployment checks refuse any other value (`packages/contracts/script/MoonaXchainSplitSteps.sol`,
-  `deliveryValue() == 0`). VERIFIED in the protocol's source. Read `deliveryValue()` on the deployed ingress: a non-zero value would be credited to
-  the submitter of the execution (`executionCredits`, paid by `claimExecutionCredit`). With zero, **nothing pays an executor for its gas**.
-- **`bridgeFloor()`.** An immutable of the router, set at deployment from Across's live minimum with margin, and not a signed field: a seller is not asked to attest to a bridge's minimum. Read it
-  from the router; this repository states no value because none is published. Example 09 refuses a floor below it.
-- **Gas figures.** The protocol records `executeSell` at **177,851** gas before graduation and **207,971** after (its venue-flows prototype
-  harness, `docs/70-product/24-token-native-sell-authorization.md` section 11; that token carried an extra field and an ERC-1271 branch, so not like-for-like with the final contracts: a guide, not a bound).
-  For `tryCreate`, `tryBuy` and the ingress there is **no measurement at the recorded commit** (UNMEASURED). Two records from earlier trees exist and are
-  UNVERIFIED as to harness: a first post-graduation Base BUY's `lzReceive` at 383,453 gas funded-first and 645,951 authorization-first against the 1,000,000-gas option, with the swap inside
-  `tryBuy` at 494,240 (the source does not say whether that is the swap alone or the whole call); and a `tryCreate` at 4,620,383 on 2026-10-27, before the 2026-11-20 amendment.
-  Use `eth_estimateGas`: examples 10 to 13 print the estimate of the call they simulate, from your own node, now.
+- **The reward is zero.** The builders set `executionBudget = executionReward = deliveryValue()` (the ingress refuses any other budget).
+  `deliveryValue()` on the deployed ingress is **0** (read 2026-11-30): a non-zero value would be credited to the submitter of the execution
+  (`executionCredits`, paid by `claimExecutionCredit`). With zero, **nothing pays an executor for its gas**.
+- **`bridgeFloor()`.** An immutable of the router, set at deployment, not a signed field: **600,000,000,000,000 wei (0.0006 ETH)** on the
+  deployed router (read 2026-11-30). Example 09 refuses an intent whose floor minus the bridge fee is below it.
+- **Gas figures**, measured on mainnet, one run each (2026-11-30): `tryCreate` 4,587,922, `tryBuy` 373,168 and `executeSell` 247,624 (a curve
+  token) on Robinhood Chain; on a fork, `executeSell` of a graduated token 286,620. Gas depends on state: use `eth_estimateGas` (examples 10 to
+  13 print the estimate of the call they simulate) and budget with margin.
 
 The Base side also needs a key-controlled account for `create` and `buy` ([07](07-cross-chain.md#the-path-as-implemented)).
 

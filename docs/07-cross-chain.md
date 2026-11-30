@@ -10,15 +10,11 @@ Runnable forms: [`examples/06-track-cross-chain.ts`](../examples/06-track-cross-
 >    choice. A CREATE or BUY is one Base transaction; a SELL is one EIP-712 signature.
 > 2. **Settling** it on Robinhood Chain. This needs an account with Robinhood Chain gas: anyone for a CREATE, the executor the
 >    request names (or the buyer) for a BUY, the executor the signature names (or the seller) for a SELL.
-> 3. **Tracking** it. This repository ships a tracker.
+> 3. **Tracking** it. This repository ships a tracker for CREATE and BUY.
 >
-> For initiating, this repository ships builders that construct (and never send) a Base CREATE and BUY and the typed data of a
-> SELL ([`07`](../examples/07-base-create.ts), [`08`](../examples/08-base-buy.ts), [`09`](../examples/09-base-sell-sign.ts)), with the
-> request codec they use ([`vendor/core/codec.ts`](../vendor/core/codec.ts)). It does **not** ship an executor. For settling and recovering on
-> Robinhood Chain it ships single-shot decide-and-simulate examples (`10` to `13`) and the procedures behind them in
-> [11](11-independent-execution.md), which also covers MOONA's executor (not a commitment) and what an integration needs when MOONA's
-> infrastructure is offline. The contracts are deployed; the examples have been run against them on local forks of both chains and,
-> read-only, on mainnet. No real cross-chain request has been sent to them yet (see [10](10-limitations-and-open-items.md#cross-chain-execution)).
+> This repository builds and signs, but never sends, and ships no executor. Settling and recovering are covered by examples
+> `10` to `13` and [11](11-independent-execution.md). What has been exercised, and where, is in
+> [10](10-limitations-and-open-items.md#deployment-and-what-has-been-exercised).
 
 ## The path, as implemented
 
@@ -94,7 +90,7 @@ One Base transaction, payable:
 | Field | Rule | Where the value comes from |
 | --- | --- | --- |
 | `principal` | `> 0`. A CREATE's must equal the creation fee plus the exact Creator Buy cost (the creation fee exactly when `allocationBps` is 0); the factory refuses any other amount at execution. | the caller; the factory's creation fee and the curve's allocation quote are public reads |
-| `fundingInput` | `>= principal`; the Across deposit takes exactly this much in and delivers exactly `principal` | Across's public `suggested-fees` quote (its production API needs the integrator's own key) |
+| `fundingInput` | `>= principal`; the Across deposit takes exactly this much in and delivers exactly `principal` | Across's `suggested-fees` quote (see "The Across API" below) |
 | `messagingFee` | must equal the LayerZero endpoint's quote for the exact authorisation message, to the wei | the endpoint's public `quote` call |
 | `executionBudget`, `executionReward` | `executionReward <= executionBudget == deliveryValue` | the ingress's public `deliveryValue()` |
 | `maximumTotal` | `msg.value <= maximumTotal`; `msg.value` must equal `fundingInput + messagingFee` | the caller |
@@ -109,8 +105,8 @@ Things that are easy to get wrong:
   no codec. A **quote** does: the LayerZero fee is quoted for the exact authorisation message, and Across's fee must be quoted
   with the request's own message as the deposit message. Both need the request encoded off chain, which is the commitment codec
   vendored in [`vendor/core/codec.ts`](../vendor/core/codec.ts) (version 2; tested offline against the protocol's golden vectors) and used by
-  examples 07 and 08. Whether Across's live API prices a contract recipient with a message the way the protocol
-  expects is not verified (the protocol's own tests mark it unverified): an under-quoted deposit stays unfilled until refunded.
+  examples 07 and 08. On mainnet (2026-11-29/30) a CREATE and a BUY priced this way by examples 07 and 08 were each filled within
+  seconds; that is two observations, not a guarantee of Across's pricing. An under-quoted deposit stays unfilled until refunded.
 - The nonce that enters the commitment is `ingress.nonces(sender)`, incremented inside the call. Read it immediately before
   sending, and do not keep two requests from one account in flight while quoting: each changes the other's commitment.
 - `Payment` carries no nonce. Sending the same calldata twice creates two requests; for a BUY that is two purchases.
@@ -121,6 +117,14 @@ Things that are easy to get wrong:
 - A CREATE's metadata must be a canonical `ipfs://` CIDv1 URI with a keccak hash anchored on chain (see [03](03-token-data.md)).
   MOONA's app pins the document and image through its own gated upload endpoint, which is not a public interface: an integrator
   pins its own content, following the canonical document schema and hash rule in `vendor/core/metadata.ts`.
+
+### The Across API
+
+Examples 07 and 08 price the Across deposit with `GET <api>/suggested-fees` (default `https://app.across.to/api`, override with
+`--across-api`), sending the request's own message so the quote covers the receiver's execution. Read on 2026-11-29: that endpoint
+answered this route without a key; Across documents it as a legacy API, deprecated in favour of `https://api.across.to/v1`
+(which refuses calls without a key), with no published end date. Set `ACROSS_API_KEY` to send your own key as a bearer token.
+If Across retires the legacy endpoint, the quote step must move to its current API; the on-chain path does not change.
 
 ### Base SELL
 

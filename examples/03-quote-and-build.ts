@@ -21,6 +21,7 @@ import { moonaFactoryAbi } from '../abis/MoonaFactory.ts';
 import { moonaLockerAbi } from '../abis/MoonaLocker.ts';
 import { moonaTokenAbi } from '../abis/MoonaToken.ts';
 import { assertChain, createClient } from './_shared/client.ts';
+import { findLaunch } from './_shared/launch.ts';
 import { json, parseArgs, runMain } from './_shared/main.ts';
 import { loadRegistry, MARKET_CHAIN_ID, requireExternal, requireVersions, type ChainRegistry, type MoonaVersion } from './_shared/registry.ts';
 import { encodeExactInputSingle, permit2Abi, quoterAbi } from './_shared/v4-external.ts';
@@ -162,20 +163,12 @@ async function v4Quote(ctx: Context, poolKey: Awaited<ReturnType<typeof poolKeyO
   return result[0];
 }
 
-async function curveOf(ctx: Context, curve: Address) {
-  for (const version of ctx.versions) {
-    const launch = await ctx.client.readContract({ address: version.factory, abi: moonaFactoryAbi, functionName: 'launchOf', args: [curve] });
-    if (launch.exists) return { version, token: launch.token };
-  }
-  throw new Error(`${curve} is not a launch of any registered factory version`);
-}
-
 async function trade(side: 'buy' | 'sell', positional: string[], flags: Map<string, string>): Promise<PreparedTx[]> {
   const curve = getAddress(positional[0] ?? '');
   const amount = positional[1];
   if (!amount) throw new Error(`usage: 03-quote-and-build.ts ${side} <curve> <amount>`);
   const ctx = await context(flags);
-  const { version, token } = await curveOf(ctx, curve);
+  const { version, launch: { token } } = await findLaunch(ctx.client, ctx.versions, curve);
   const owner = flags.get('owner');
   const recipientFlag = flags.get('recipient') ?? owner;
   if (!recipientFlag) throw new Error('pass --recipient <address>: the user who should receive the output (a router must name the user, see docs/06-building-transactions.md)');

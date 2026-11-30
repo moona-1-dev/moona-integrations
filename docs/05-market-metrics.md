@@ -44,7 +44,6 @@ against `getReserves()` at the head while the curve is live; they must agree exa
 graduation and the Uniswap v4 pool's price after it. No circulating-supply figure and no fully diluted value is computed. The
 protocol does not define circulating supply (whether permanently locked liquidity, unvested Creator Buy tokens and protocol
 inventory count as circulating), and it states that a fully diluted value is not a MOONA concept: supply can never grow.
-Valuation semantics are subject to a separate product decision; any change will be recorded in the [CHANGELOG](../CHANGELOG.md).
 
 **At graduation, the figure falls with no trade behind it.** Before graduation `totalSupply()` is the whole original mint,
 including the share the curve reserves and its unsold inventory. The buy that crosses the threshold graduates the curve in the same
@@ -135,7 +134,7 @@ From the protocol's V1 economics file; the authoritative values are each factory
 | Graduation threshold | 4.2 ETH of net ETH in the curve (`trackedQuote`) |
 | Tokens reserved for the pool | `supply * phantom / (phantom + threshold)`, rounded down |
 | Creator Buy | up to 200 bps of supply; linear release over 72 hours, no cliff |
-| Creation fee | 0.003 ETH (3,000,000,000,000,000 wei) is the planned value; `creationFeeWei()` governs |
+| Creation fee | 0.003 ETH (3,000,000,000,000,000 wei) for version `v1` (`creationFeeWei` in the registry); read `creationFeeWei()` |
 
 The reserved-token figure and every rounding rule are in `CurveMath`; quotes round in the curve's favour (outputs down,
 costs up). Do not reimplement the curve to quote: call `previewBuy` and `previewSell`.
