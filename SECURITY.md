@@ -2,11 +2,10 @@
 
 ## Reporting a vulnerability
 
-Intended security contact: **security@moona.lol**
+Email **security@moona.lol**. Say what is affected (a contract and its address, a file in this repository, or an example),
+how to reproduce it and what it allows. Do not open a public issue, and do not disclose it publicly before MOONA has replied.
 
-> **Status: PENDING.** The mailbox is not configured yet, so nothing sent to it is received or monitored. Do not rely on this
-> address, and do not send a vulnerability report to it, until this notice is removed. Until then no reporting channel is
-> offered by this repository.
+Questions that are not about security go to **dev@moona.lol**.
 
 ## What this repository holds
 

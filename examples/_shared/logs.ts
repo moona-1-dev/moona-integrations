@@ -35,18 +35,68 @@ export interface PagedQuery {
   readonly maxRange: number;
 }
 
-/** eth_getLogs of one event over [fromBlock, toBlock] in windows of at most `maxRange` blocks. Raw logs, deduplicated, in chain order. */
-export async function getLogsPaged(client: PublicClient, chainId: number, query: PagedQuery): Promise<Log[]> {
+/** The one client method the pager uses; a viem `PublicClient` fits it. */
+export type LogsClient = Pick<PublicClient, 'getLogs'>;
+
+/**
+ * How RPC endpoints word a refused `eth_getLogs` whose RESULT or RANGE is too large. Only the first is observed (the official
+ * Robinhood Chain endpoint, 2026-11-27); the others are common provider wordings, not verified here. A limit worded
+ * differently is not recognised: the call then fails with the endpoint's error, it never silently drops blocks. Rate limits
+ * (HTTP 429, "request limit reached") are deliberately absent: a smaller range does not help them.
+ */
+const LOG_LIMIT_MESSAGES: readonly RegExp[] = [
+  /logs matched by query exceeds limit/i,
+  /query returned more than [\d,]+ results/i,
+  /log response size exceeded/i,
+  /exceeds? (the )?max(imum)? block range/i,
+  /block range (is )?too (large|wide)/i,
+  /block range limit exceeded/i,
+  /limited to (a )?[\d,]+ (block )?range/i,
+  /query exceeds max results/i,
+];
+
+/**
+ * True when `error`, or anything in its `cause` chain, is an endpoint refusing a log query as too large. viem puts the
+ * endpoint's own message in `details` and keeps the JSON-RPC error object (`{ code, message }`) as the innermost cause.
+ */
+export function isLogLimitError(error: unknown): boolean {
+  let current: unknown = error;
+  for (let depth = 0; typeof current === 'object' && current !== null && depth < 10; depth += 1) {
+    const { message, details, cause } = current as { message?: unknown; details?: unknown; cause?: unknown };
+    const text = `${typeof message === 'string' ? message : ''} ${typeof details === 'string' ? details : ''}`;
+    if (LOG_LIMIT_MESSAGES.some((pattern) => pattern.test(text))) return true;
+    current = cause;
+  }
+  return typeof current === 'string' && LOG_LIMIT_MESSAGES.some((pattern) => pattern.test(current as string));
+}
+
+/**
+ * eth_getLogs of one event over [fromBlock, toBlock] in windows of at most `maxRange` blocks. Raw logs, deduplicated, in chain
+ * order. When the endpoint refuses a window as too large (`isLogLimitError`), that window is queried again as its two halves,
+ * recursively, down to a single block; a single block that is still refused, and every other error, is thrown. The halves
+ * cover the window exactly, with no gap and no overlap, so no block is skipped. Each window starts again at `maxRange`.
+ */
+export async function getLogsPaged(client: LogsClient, chainId: number, query: PagedQuery): Promise<Log[]> {
   const collected: Log[] = [];
   const span = BigInt(query.maxRange);
   for (let from = query.fromBlock; from <= query.toBlock; from += span) {
     const to = from + span - 1n < query.toBlock ? from + span - 1n : query.toBlock;
-    // viem's getLogs overloads cannot express an `args` filter on a runtime-selected event; the call is the standard one.
-    const params = { address: query.address, event: query.event, args: query.args, fromBlock: from, toBlock: to };
-    const logs = await client.getLogs(params as unknown as Parameters<PublicClient['getLogs']>[0]);
-    collected.push(...(logs as Log[]));
+    collected.push(...(await getLogsWindow(client, query, from, to)));
   }
   return byChainOrder(dedupeLogs(chainId, collected));
+}
+
+async function getLogsWindow(client: LogsClient, query: PagedQuery, from: bigint, to: bigint): Promise<Log[]> {
+  // viem's getLogs overloads cannot express an `args` filter on a runtime-selected event; the call is the standard one.
+  const params = { address: query.address, event: query.event, args: query.args, fromBlock: from, toBlock: to };
+  try {
+    return (await client.getLogs(params as unknown as Parameters<PublicClient['getLogs']>[0])) as Log[];
+  } catch (error) {
+    if (from === to || !isLogLimitError(error)) throw error;
+    const middle = from + (to - from) / 2n;
+    const lower = await getLogsWindow(client, query, from, middle);
+    return [...lower, ...(await getLogsWindow(client, query, middle + 1n, to))];
+  }
 }
 
 /**

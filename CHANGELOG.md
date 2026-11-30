@@ -17,6 +17,11 @@ Format: one entry per release, naming the protocol commit it was synced from and
   `docs/10` lists the transactions; `docs/01` and `docs/10` say what ran where. Graduation and v4 trading remain fork-only.
 - `fixtures/mainnet-test-tokens/`: the byte-exact metadata documents and image of the two mainnet test tokens, checked offline
   against their on-chain hashes and CIDs (`test/test-token-metadata.test.ts`).
+- `getLogsPaged` (`examples/_shared/logs.ts`): a window the endpoint refuses as too large (`isLogLimitError`: the official
+  Robinhood Chain wording and common provider wordings) is queried again as its two halves, recursively down to one block;
+  other errors, rate limits included, are thrown unchanged. Deterministic tests in `test/log-paging.test.ts`.
+- Example 06's scaling limit is documented (`docs/07`, `docs/10`); the single-query alternative is described, not built.
+- Contacts: security reports to security@moona.lol (`SECURITY.md`), integration questions to dev@moona.lol.
 - Documentation reviewed for an external integrator: duplicated and outdated statements removed, gas figures measured on
   mainnet, the Across API's status, the Base reorg depth, and no reference to files outside this repository.
 - MOONA's executor address is not published (it is not in the registry): the earlier "published at deployment, pending" wording

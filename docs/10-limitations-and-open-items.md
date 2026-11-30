@@ -66,7 +66,7 @@ What follows for each task:
 
 - **Log history from a version's `deploymentBlock`** (discovery, trades, cross-chain tracking) needs a provider that serves
   `eth_getLogs` that far back. Filter by the MOONA addresses and by indexed topics, and split a range in half when the endpoint
-  reports the result limit. An unfiltered scan is not viable: one `Transfer` topic over all addresses returned 5,817 logs in
+  reports the result limit (the examples do, [02](02-discovery.md)). An unfiltered scan is not viable: one `Transfer` topic over all addresses returned 5,817 logs in
   1,000 blocks on 4663.
 - **State at an old block** (for example a price or `totalSupply()` as of block N) needs an **archive** provider. The official
   4663 endpoint keeps only minutes of state, so a time series older than that has to be rebuilt from events.
@@ -120,6 +120,8 @@ costs.
 - A CREATE whose metadata MOONA did not pin shows in MOONA's own app without image or description.
 - Only EOAs and EIP-7702 accounts that send the transaction themselves can create or buy from Base; Safe, ERC-4337 and routed
   flows cannot. Contract wallets cannot sign a Base sell either ([07](07-cross-chain.md#the-path-as-implemented)).
+- Example 06's request count grows with chain history (it rescans from deployment, one query per receiver event per window);
+  it is a reference for the status rules, not a tracker for scale ([07](07-cross-chain.md)).
 - This repository ships a tracker for CREATE and BUY, builders for the Base CREATE and BUY transactions and the SELL typed data,
   and single-shot decide-and-simulate examples for settlement and recovery (`10` to `13`). It ships no SELL tracker and no
   executor, and none of these sends anything.

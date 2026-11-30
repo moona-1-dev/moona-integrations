@@ -184,6 +184,12 @@ Hazards:
   emit nothing. A failed `Refunded` push leaves no log for the eventual payout. These are permanent blind spots; do not
   promise to show what the chain does not log.
 - An unexecuted sell intent that passes its deadline emits nothing, so "expired" is not observable for a sell.
+- **Example 06 does not scale with history.** It scans from each deployment's first block to the settled head, every time,
+  and on Robinhood Chain it makes one `eth_getLogs` per receiver event (six) per 10,000-block window. At about 10 blocks per
+  second that is about 520 requests per day of history, on top of the Base side, and it grows every day. It is a reference
+  for the status rules, not a way to track requests at scale. A tracker that runs continuously keeps its own cursor and asks
+  once per window for all six events: each has `commitment` as its first indexed field, so one query with the six `topic0`
+  values and the commitment (or no commitment, to follow every request) covers them.
 - **Selling has no tracker here.** [`examples/06`](../examples/06-track-cross-chain.ts) follows CREATE and BUY by commitment. A
   Base SELL has no Base transaction and no commitment: follow it by its intent digest through `SellIntentConsumed` and
   `SellExecuted` on Robinhood Chain, and the Across fill on Base. There is no status machine for it in this repository.

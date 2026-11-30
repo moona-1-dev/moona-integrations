@@ -52,9 +52,13 @@ why the log key starts with the chain id. Overlapping range reads, retried pages
 the examples dedupe on the log key, and the discovery example also keeps one record per curve.
 
 `getLogs` over a long history must be paged to the registry's `getLogsMaxRange` (10,000 blocks for both chains in the
-protocol's own configuration). `examples/_shared/logs.ts` does this. The official Robinhood Chain endpoint enforces a limit on
-**results** instead (10,000 matched logs per query, `logs matched by query exceeds limit of 10000`), so a range over a busy
-address can fail well under 10,000 blocks: halve it and retry. See [10](10-limitations-and-open-items.md#public-rpc-prerequisites).
+protocol's own configuration). The official Robinhood Chain endpoint enforces a limit on **results** instead (10,000 matched
+logs per query, `logs matched by query exceeds limit of 10000`), so a range over a busy address can fail well under 10,000
+blocks. `getLogsPaged` in [`examples/_shared/logs.ts`](../examples/_shared/logs.ts) does both: it pages at `getLogsMaxRange`,
+and when an endpoint refuses a window as too large it queries the window's two halves instead, recursively down to one block,
+so no block is skipped. It recognises that Robinhood Chain message and a few common provider wordings (`isLogLimitError`); a
+limit worded otherwise, a rate limit (HTTP 429) or any other error is thrown, not split. See
+[10](10-limitations-and-open-items.md#public-rpc-prerequisites).
 
 ## Finality and reorgs
 

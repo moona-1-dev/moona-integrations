@@ -85,5 +85,5 @@ protocol versions. Re-syncing (`npm run sync:core`) needs the protocol repositor
 ## License and contacts
 
 - **License:** MIT, see [LICENSE](LICENSE). Third-party notices are in [NOTICE](NOTICE).
-- **Security contact:** security@moona.lol, **PENDING**: the mailbox is not configured yet and is not monitored. Do not rely on it
-  until [SECURITY.md](SECURITY.md) says it is active.
+- **Integration questions:** dev@moona.lol.
+- **Security reports:** security@moona.lol; see [SECURITY.md](SECURITY.md).

@@ -16,7 +16,7 @@
   as not for production. Set `MOONA_RPC_4663` and `MOONA_RPC_8453`. What to ask of the provider:
   - `eth_getLogs` back to each version's `deploymentBlock`, with a result limit you can live with. The official Robinhood Chain
     endpoint limited a query to 10,000 matched logs (not a block range) and served logs at least 30 days back when probed;
-    split a range when the endpoint reports the limit.
+    the examples split a range when the endpoint reports the limit ([02](02-discovery.md)).
   - **Archive state** if you read state at an old block (a price or supply as of block N). The official Robinhood Chain
     endpoint served state only about 11 to 13 minutes behind head.
   - Optionally the `safe` and `finalized` block tags. The registry says whether they are verified; they were served when probed.
