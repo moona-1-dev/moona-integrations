@@ -32,20 +32,34 @@ from is in [`provenance/manifest.json`](../provenance/manifest.json).
 
 ### The mainnet test transactions
 
-Real transactions to inspect or replay the examples against. Tokens: **MTEST** `0x2c0be3057c6d99a093370E1042bd67B30CE1c2F7`
-(curve `0xD67114848C916a0d7577946AeABa7c1cdb6eab79`), launched on Robinhood Chain; **MTESTB**
-`0x275C6a55ccE7B7DFfCea87476cdF53044034c2Cb` (curve `0x955581CdD86F824863E1657260864EAE98aA069e`), created from Base.
+Real transactions to inspect or replay the examples against. Tokens on Robinhood Chain: **MTEST**
+[`0x2c0be3057c6d99a093370E1042bd67B30CE1c2F7`](https://robinhoodchain.blockscout.com/token/0x2c0be3057c6d99a093370E1042bd67B30CE1c2F7) (curve
+[`0xD67114848C916a0d7577946AeABa7c1cdb6eab79`](https://robinhoodchain.blockscout.com/address/0xD67114848C916a0d7577946AeABa7c1cdb6eab79)), launched there;
+**MTESTB** [`0x275C6a55ccE7B7DFfCea87476cdF53044034c2Cb`](https://robinhoodchain.blockscout.com/token/0x275C6a55ccE7B7DFfCea87476cdF53044034c2Cb) (curve
+[`0x955581CdD86F824863E1657260864EAE98aA069e`](https://robinhoodchain.blockscout.com/address/0x955581CdD86F824863E1657260864EAE98aA069e)), created from Base.
+Every transaction below was sent by the test wallet, except the delivery legs, which Across relayers and LayerZero's executor sent.
 
 | Step | Chain | Transaction | Built by |
 | --- | --- | --- | --- |
-| Launch MTEST, with metadata | 4663 | `0xdeaf020710e9ec16a849dafe4eef94641948b550e3dbf2a047d7f8b23b1878bc` | `03` |
-| Curve buy, 0.001 ETH | 4663 | `0x2ea151ecfd2d3710f3072082adf5fb5d52cdd9045b80cb62281fdcc4313fdf15` | `03` |
-| Approve the curve, then curve sell | 4663 | `0x487e01ba6b4709e0c9ab04068c454d6fd568e3a55542a06c683e6c56172ab18c`, `0x9c5435eb80bad19f70bc396a975f79ab4588e107ec2209f6ac6dbbc3ebcdcf01` | `03` |
-| CREATE request (MTESTB) | 8453 | `0xde28319b235ca3427de4ff23456a39938cb6cdfb11431320fe9c63dbb116222c` | `07` |
-| `tryCreate` by the requester | 4663 | `0x24f9024856199e21853bc6d8a3e674d786d1cd925f68363eab414b27f1882f5a` | `10` |
-| BUY request (MTEST, 0.002 ETH) | 8453 | `0x8961267faaac7a572e7161e07f12b8339c9102d99c9661349249ffcc9e1e3d17` | `08` |
-| `tryBuy` by the buyer | 4663 | `0x37aebd0f6d99e65f347f26ce5f2d9f310fb6a31c43ec308a9e41daacd1f447ab` | `10` |
-| `executeSell` by the seller (intent signed with `09`) | 4663 | `0x2dcf4f8ee64176a5516d239d5b5f96387df691e3e468366485f2fd40836e673c` | `11` |
+| Launch MTEST, with metadata | 4663 | [`0xdeaf0207…`](https://robinhoodchain.blockscout.com/tx/0xdeaf020710e9ec16a849dafe4eef94641948b550e3dbf2a047d7f8b23b1878bc) | `03` |
+| Curve buy, 0.001 ETH | 4663 | [`0x2ea151ec…`](https://robinhoodchain.blockscout.com/tx/0x2ea151ecfd2d3710f3072082adf5fb5d52cdd9045b80cb62281fdcc4313fdf15) | `03` |
+| Approve the curve, then curve sell | 4663 | [`0x487e01ba…`](https://robinhoodchain.blockscout.com/tx/0x487e01ba6b4709e0c9ab04068c454d6fd568e3a55542a06c683e6c56172ab18c), [`0x9c5435eb…`](https://robinhoodchain.blockscout.com/tx/0x9c5435eb80bad19f70bc396a975f79ab4588e107ec2209f6ac6dbbc3ebcdcf01) | `03` |
+| CREATE request (MTESTB) | 8453 | [`0xde28319b…`](https://basescan.org/tx/0xde28319b235ca3427de4ff23456a39938cb6cdfb11431320fe9c63dbb116222c) ([LayerZero](https://layerzeroscan.com/tx/0xde28319b235ca3427de4ff23456a39938cb6cdfb11431320fe9c63dbb116222c)) | `07` |
+| Delivery: Across fill, LayerZero authorization | 4663 | [`0xd995de89…`](https://robinhoodchain.blockscout.com/tx/0xd995de89d6762aafe94c7cf32dd80f672cd1e3948f45b17bdf650d97d06c5e21), [`0x2f138564…`](https://robinhoodchain.blockscout.com/tx/0x2f138564b3adc0f701fea6c57bbd6df55f54078d708192e204fef8f617cdb368) | |
+| `tryCreate` by the requester | 4663 | [`0x24f90248…`](https://robinhoodchain.blockscout.com/tx/0x24f9024856199e21853bc6d8a3e674d786d1cd925f68363eab414b27f1882f5a) | `10` |
+| BUY request (MTEST, 0.002 ETH) | 8453 | [`0x8961267f…`](https://basescan.org/tx/0x8961267faaac7a572e7161e07f12b8339c9102d99c9661349249ffcc9e1e3d17) ([LayerZero](https://layerzeroscan.com/tx/0x8961267faaac7a572e7161e07f12b8339c9102d99c9661349249ffcc9e1e3d17)) | `08` |
+| Delivery: Across fill, LayerZero authorization | 4663 | [`0x3345421e…`](https://robinhoodchain.blockscout.com/tx/0x3345421e9e1ff563d4e9c1810efb6ac3ba9231750fad23b003fb05ec32faeb24), [`0x04d5b231…`](https://robinhoodchain.blockscout.com/tx/0x04d5b23142adad06283fda73f796f5971b999d024571e56725881eea16a6f916) | |
+| `tryBuy` by the buyer | 4663 | [`0x37aebd0f…`](https://robinhoodchain.blockscout.com/tx/0x37aebd0f6d99e65f347f26ce5f2d9f310fb6a31c43ec308a9e41daacd1f447ab) | `10` |
+| `executeSell` by the seller (intent signed with `09`) | 4663 | [`0x2dcf4f8e…`](https://robinhoodchain.blockscout.com/tx/0x2dcf4f8ee64176a5516d239d5b5f96387df691e3e468366485f2fd40836e673c) | `11` |
+| Return leg: Across fill paying the seller | 8453 | [`0x25443a22…`](https://basescan.org/tx/0x25443a22f9b96f38c0c79268c2325c2ad9b2b275dcaab97f3b5627b9cc7e9139) | |
+
+What each Base request paid outside MOONA, read from the transactions (`Requested` and the transaction value):
+
+| Request | Sent on Base | LayerZero messaging fee | Across relay fee | Delivered on Robinhood Chain |
+| --- | --- | --- | --- | --- |
+| CREATE | 0.003199995194875155 ETH | 0.000175059157037038 ETH | 0.000024936037838117 ETH | 0.003 ETH, the creation fee |
+| BUY | 0.002195997801589863 ETH | 0.000175003026477038 ETH | 0.000020994775112825 ETH | 0.002 ETH, spent on the curve |
+| SELL return | - | - | 0.000008 ETH (`bridgeFee`, under the signed cap) | 0.0019602 ETH deposited, 0.0019522 ETH paid on Base |
 
 ## Public RPC prerequisites
 

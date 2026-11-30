@@ -22,6 +22,9 @@ Format: one entry per release, naming the protocol commit it was synced from and
   other errors, rate limits included, are thrown unchanged. Deterministic tests in `test/log-paging.test.ts`.
 - Example 06's scaling limit is documented (`docs/07`, `docs/10`); the single-query alternative is described, not built.
 - Contacts: security reports to security@moona.lol (`SECURITY.md`), integration questions to dev@moona.lol.
+- README "Mainnet integration evidence": explorer links to the live CREATE, BUY and SELL on Robinhood Chain and from Base, the
+  delivery legs, and what stays fork-only; `docs/10` links every hash and lists the LayerZero and Across fees each request paid.
+  The README states that Robinhood Chain and Base are V1's initial networks.
 - Documentation reviewed for an external integrator: duplicated and outdated statements removed, gas figures measured on
   mainnet, the Across API's status, the Base reorg depth, and no reference to files outside this repository.
 - MOONA's executor address is not published (it is not in the registry): the earlier "published at deployment, pending" wording
